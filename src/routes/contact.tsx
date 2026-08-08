@@ -1,0 +1,157 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { lazy, Suspense, useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { FiGithub, FiLinkedin, FiMail, FiMapPin, FiPhone, FiSend } from "react-icons/fi";
+import { toast } from "sonner";
+import { ClientOnly } from "@/components/ClientOnly";
+import { PageShell } from "@/components/PageShell";
+import { profile } from "@/data/portfolio";
+
+const GlobeScene = lazy(() => import("@/components/three/GlobeScene"));
+
+export const Route = createFileRoute("/contact")({
+  head: () => ({
+    meta: [
+      { title: "Contact — Ankit Jha, Robotics Engineer" },
+      {
+        name: "description",
+        content:
+          "Contact Ankit Jha in Navi Mumbai for autonomous systems, embedded AI, computer vision and custom hardware engagements.",
+      },
+      { property: "og:title", content: "Contact Ankit Jha" },
+      {
+        property: "og:description",
+        content: "Reach out for robotics, embedded AI and computer vision projects.",
+      },
+    ],
+  }),
+  component: Contact,
+});
+
+const schema = z.object({
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email("Enter a valid email address"),
+  subject: z.string().min(3, "Subject must be at least 3 characters"),
+  message: z.string().min(10, "Message must be at least 10 characters"),
+});
+type FormValues = z.infer<typeof schema>;
+
+const fieldClass =
+  "glass-soft w-full rounded-md px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring";
+
+function Contact() {
+  const [sent, setSent] = useState(false);
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<FormValues>({ resolver: zodResolver(schema) });
+
+  // Wire EmailJS here (emailjs.send) once service/template IDs are available.
+  const onSubmit = async (values: FormValues) => {
+    const body = `${values.message}\n\n— ${values.name} (${values.email})`;
+    window.location.href = `mailto:${profile.contact.email}?subject=${encodeURIComponent(
+      values.subject,
+    )}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+    toast.success("Transmission ready — your mail client is opening.");
+    reset();
+  };
+
+  const channels = [
+    { icon: FiPhone, label: "Phone", value: profile.contact.phone, href: `tel:${profile.contact.phone.replace(/\s/g, "")}` },
+    { icon: FiMail, label: "Email", value: profile.contact.email, href: `mailto:${profile.contact.email}` },
+    { icon: FiGithub, label: "GitHub", value: "AnkitJha04", href: profile.contact.github },
+    { icon: FiLinkedin, label: "LinkedIn", value: "ankitjha2707", href: profile.contact.linkedin },
+  ];
+
+  return (
+    <PageShell
+      eyebrow="Uplink / 05"
+      title="Contact"
+      intro="Open to robotics, embedded AI, computer vision and hardware engagements — worldwide, from Navi Mumbai."
+    >
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className="glass relative overflow-hidden rounded-2xl">
+          <div className="h-[340px] sm:h-[440px]">
+            <ClientOnly>
+              <Suspense fallback={null}>
+                <GlobeScene />
+              </Suspense>
+            </ClientOnly>
+          </div>
+          <div className="border-t border-border p-7">
+            <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.25em] text-primary uppercase">
+              <FiMapPin className="h-4 w-4" /> {profile.contact.location}
+            </p>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              {channels.map((c) => (
+                <a
+                  key={c.label}
+                  href={c.href}
+                  target={c.href.startsWith("http") ? "_blank" : undefined}
+                  rel="noreferrer"
+                  className="glass-soft magnetic group flex items-center gap-3 rounded-md px-4 py-3"
+                >
+                  <c.icon className="h-4 w-4 text-primary" />
+                  <span className="min-w-0">
+                    <span className="block font-mono text-[9px] tracking-[0.3em] text-muted-foreground uppercase">
+                      {c.label}
+                    </span>
+                    <span className="block truncate text-sm">{c.value}</span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="glass rounded-2xl p-7 sm:p-9">
+          <h2 className="text-2xl font-semibold">Send a transmission</h2>
+          <div className="neon-rule mt-4" />
+          <form onSubmit={handleSubmit(onSubmit)} className="mt-7 space-y-5" noValidate>
+            <div>
+              <label htmlFor="name" className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase">
+                Name
+              </label>
+              <input id="name" className={`${fieldClass} mt-2`} placeholder="Your name" {...register("name")} />
+              {errors.name && <p className="mt-1.5 text-xs text-destructive">{errors.name.message}</p>}
+            </div>
+            <div>
+              <label htmlFor="email" className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase">
+                Email
+              </label>
+              <input id="email" type="email" className={`${fieldClass} mt-2`} placeholder="you@company.com" {...register("email")} />
+              {errors.email && <p className="mt-1.5 text-xs text-destructive">{errors.email.message}</p>}
+            </div>
+            <div>
+              <label htmlFor="subject" className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase">
+                Subject
+              </label>
+              <input id="subject" className={`${fieldClass} mt-2`} placeholder="Project / collaboration" {...register("subject")} />
+              {errors.subject && <p className="mt-1.5 text-xs text-destructive">{errors.subject.message}</p>}
+            </div>
+            <div>
+              <label htmlFor="message" className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase">
+                Message
+              </label>
+              <textarea id="message" rows={5} className={`${fieldClass} mt-2 resize-none`} placeholder="Tell me about the system you want built." {...register("message")} />
+              {errors.message && <p className="mt-1.5 text-xs text-destructive">{errors.message.message}</p>}
+            </div>
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="magnetic inline-flex w-full items-center justify-center gap-2 rounded-md px-6 py-3.5 font-display text-xs font-semibold tracking-[0.2em] text-primary-foreground uppercase disabled:opacity-60"
+              style={{ background: "var(--gradient-neon)" }}
+            >
+              <FiSend className="h-4 w-4" /> {sent ? "Send another" : "Transmit"}
+            </button>
+          </form>
+        </section>
+      </div>
+    </PageShell>
+  );
+}

@@ -1,24 +1,144 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { FiArrowUpRight, FiGithub, FiLinkedin } from "react-icons/fi";
+import { ClientOnly } from "@/components/ClientOnly";
+import { profile, stats } from "@/data/portfolio";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const HeroScene = lazy(() => import("@/components/three/HeroScene"));
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Ankit Jha — Automation & Robotics Engineer" },
+      {
+        name: "description",
+        content:
+          "Portfolio of Ankit Jha, Automation & Robotics Engineer building autonomous systems, embedded AI and custom flight hardware.",
+      },
+      { property: "og:title", content: "Ankit Jha — Autonomous Systems Architect" },
+      {
+        property: "og:description",
+        content:
+          "Autonomous drones, embedded AI, kinematics engines and research-grade robotics systems.",
+      },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+function TypedRoles() {
+  const [index, setIndex] = useState(0);
+  const [text, setText] = useState("");
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const full = profile.roles[index % profile.roles.length]!;
+    const done = !deleting && text === full;
+    const cleared = deleting && text === "";
+    const delay = done ? 1600 : cleared ? 200 : deleting ? 28 : 55;
+
+    const timer = setTimeout(() => {
+      if (done) return setDeleting(true);
+      if (cleared) {
+        setDeleting(false);
+        setIndex((i) => i + 1);
+        return;
+      }
+      setText(deleting ? full.slice(0, text.length - 1) : full.slice(0, text.length + 1));
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [text, deleting, index]);
+
+  return (
+    <p className="font-mono text-sm text-primary sm:text-base">
+      {text}
+      <span className="animate-caret ml-0.5 inline-block">_</span>
+    </p>
+  );
+}
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
+    <main className="relative min-h-screen overflow-hidden">
+      <div className="tech-grid absolute inset-0" aria-hidden />
+      <div className="absolute inset-0">
+        <ClientOnly>
+          <Suspense fallback={null}>
+            <HeroScene />
+          </Suspense>
+        </ClientOnly>
+      </div>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(70% 50% at 50% 45%, transparent, var(--background) 92%)",
+        }}
       />
-    </div>
+
+      <div className="pointer-events-none relative z-10 flex min-h-screen flex-col justify-between px-5 pt-32 pb-32 sm:px-10 sm:pt-36">
+        <div className="animate-rise max-w-4xl">
+          <p className="font-mono text-[11px] tracking-[0.45em] text-muted-foreground uppercase">
+            Autonomous Systems / Embedded AI / Kinematics
+          </p>
+          <h1 className="mt-5 text-6xl leading-[0.86] font-bold sm:text-8xl lg:text-[9.5rem]">
+            <span className="block">{profile.firstName}</span>
+            <span className="neon-text block">{profile.lastName}</span>
+          </h1>
+          <div className="mt-6 h-6">
+            <TypedRoles />
+          </div>
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground">
+            {profile.tagline}
+          </p>
+
+          <div className="pointer-events-auto mt-9 flex flex-wrap items-center gap-3">
+            <Link
+              to="/projects"
+              className="magnetic inline-flex items-center gap-2 rounded-md px-6 py-3 font-display text-xs font-semibold tracking-[0.18em] text-primary-foreground uppercase"
+              style={{ background: "var(--gradient-neon)" }}
+            >
+              Featured Systems <FiArrowUpRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/contact"
+              className="glass-soft magnetic inline-flex items-center gap-2 rounded-md px-6 py-3 font-display text-xs font-semibold tracking-[0.18em] text-foreground uppercase"
+            >
+              Initiate Contact
+            </Link>
+            <a
+              href={profile.contact.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+              className="glass-soft magnetic flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:text-foreground"
+            >
+              <FiGithub className="h-4 w-4" />
+            </a>
+            <a
+              href={profile.contact.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              className="glass-soft magnetic flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:text-foreground"
+            >
+              <FiLinkedin className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+
+        <div className="glass animate-rise mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-xl sm:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label} className="px-5 py-5 sm:px-7 sm:py-6">
+              <p className="font-display text-2xl font-bold sm:text-3xl">{s.value}</p>
+              <p className="mt-1 font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
+                {s.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </main>
   );
 }
