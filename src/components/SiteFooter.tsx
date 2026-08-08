@@ -17,7 +17,7 @@ export function SiteFooter() {
     <footer className="relative z-10 px-5 pb-32 sm:px-10">
       <div className="glass-soft mx-auto flex max-w-6xl flex-col gap-8 rounded-2xl p-7 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-center gap-4">
-          <Logo className="h-9 w-9" />
+          <Logo />
           <div>
             <p className="font-display text-sm font-semibold tracking-[0.2em] uppercase">
               {profile.firstName} {profile.lastName}
