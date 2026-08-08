@@ -91,7 +91,7 @@ export default function HeroScene() {
   return (
     <Canvas
       dpr={[1, 1.8]}
-      camera={{ position: [0, 1.4, 7.2], fov: 45 }}
+      camera={{ position: [-2.2, 1.4, 7.4], fov: 45 }}
       gl={{ antialias: true, alpha: true }}
     >
       <ambientLight intensity={0.35} />
@@ -125,6 +125,7 @@ export default function HeroScene() {
         autoRotateSpeed={0.4}
         minPolarAngle={Math.PI / 3}
         maxPolarAngle={Math.PI / 1.9}
+        target={[-0.6, 0, 0]}
       />
     </Canvas>
   );
