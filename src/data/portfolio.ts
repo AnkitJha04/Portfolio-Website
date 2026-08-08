@@ -1,3 +1,10 @@
+import litewingImg from "@/assets/litewing.jpg";
+import forgeImg from "@/assets/forge.jpg";
+import neuroImg from "@/assets/neuro.jpg";
+import agrivisionImg from "@/assets/agrivision.jpg";
+import hmiImg from "@/assets/hmi.jpg";
+import kinematicsImg from "@/assets/kinematics.jpg";
+
 export const profile = {
   name: "ANKIT JHA",
   firstName: "ANKIT",
@@ -167,7 +174,7 @@ export const projects: Project[] = [
     // Prompt: Cinematic macro photography of a custom ESP32 drone flight controller PCB, neon blue traces, carbon fibre airframe, dark lab background, 8k, Unreal Engine 5
     midjourneyPrompt:
       "Cinematic macro photography of a custom ESP32 drone flight controller PCB, neon blue traces, carbon fibre airframe, dark lab background, 8k, Unreal Engine 5",
-    image: "https://source.unsplash.com/random/1200x800/?drone,circuit",
+    image: litewingImg,
   },
   {
     id: "forge",
@@ -179,7 +186,7 @@ export const projects: Project[] = [
     // Prompt: Dark futuristic terminal interface forging code, molten blue light, holographic UI panels, cinematic, 8k, Unreal Engine 5
     midjourneyPrompt:
       "Dark futuristic terminal interface forging code, molten blue light, holographic UI panels, cinematic, 8k, Unreal Engine 5",
-    image: "https://source.unsplash.com/random/1200x800/?code,server",
+    image: forgeImg,
   },
   {
     id: "neuro",
@@ -191,7 +198,7 @@ export const projects: Project[] = [
     // Prompt: Cinematic shot of an EEG headset with glowing neural signal visualisation, deep space blue lab, volumetric light, 8k, Unreal Engine 5
     midjourneyPrompt:
       "Cinematic shot of an EEG headset with glowing neural signal visualisation, deep space blue lab, volumetric light, 8k, Unreal Engine 5",
-    image: "https://source.unsplash.com/random/1200x800/?brain,neuroscience",
+    image: neuroImg,
   },
   {
     id: "agrivision",
@@ -203,7 +210,7 @@ export const projects: Project[] = [
     // Prompt: Autonomous agricultural robot scanning crops with laser grid, dusk lighting, cinematic realism, 8k, Unreal Engine 5
     midjourneyPrompt:
       "Autonomous agricultural robot scanning crops with laser grid, dusk lighting, cinematic realism, 8k, Unreal Engine 5",
-    image: "https://source.unsplash.com/random/1200x800/?agriculture,technology",
+    image: agrivisionImg,
   },
   {
     id: "kinematic-hmi",
@@ -215,7 +222,7 @@ export const projects: Project[] = [
     // Prompt: Human hand controlling a robotic arm through glowing motion-tracking skeleton overlay, dark studio, neon blue, 8k, Unreal Engine 5
     midjourneyPrompt:
       "Human hand controlling a robotic arm through glowing motion-tracking skeleton overlay, dark studio, neon blue, 8k, Unreal Engine 5",
-    image: "https://source.unsplash.com/random/1200x800/?robot,hand",
+    image: hmiImg,
   },
   {
     id: "roc-kinematics",
@@ -227,7 +234,7 @@ export const projects: Project[] = [
     // Prompt: Technical 3D visualisation of a robotic arm reachability heatmap, violet and blue gradient volumetric cloud, dark grid floor, 8k
     midjourneyPrompt:
       "Technical 3D visualisation of a robotic arm reachability heatmap, violet and blue gradient volumetric cloud, dark grid floor, 8k",
-    image: "https://source.unsplash.com/random/1200x800/?robotics,industrial",
+    image: kinematicsImg,
   },
 ];
 
