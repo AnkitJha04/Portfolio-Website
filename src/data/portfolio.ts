@@ -16,7 +16,7 @@ export const profile = {
     "Embedded AI Developer",
     "Hardware & PCB Designer",
   ],
-  bio: "I build the future. I am an Automation & Robotics Engineering student (VESIT, Graduating May 2027) specializing in the intersection of autonomous systems, embedded AI, and advanced kinematics. From architecting custom PCB hardware and drone flight controllers to developing large-scale machine learning models for perception and control, I build end-to-end intelligent systems that solve real-world problems.",
+  bio: "I am an Automation & Robotics Engineering student at VESIT (graduating May 2027), working across autonomous systems, embedded AI and kinematics. My work spans custom PCB hardware and drone flight-control firmware through to machine learning models for perception and control, with a focus on building complete, working systems rather than isolated demos.",
   contact: {
     phone: "+91 9867029717",
     email: "ankitjha2707@gmail.com",
