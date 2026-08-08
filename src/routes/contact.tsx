@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { lazy, useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -78,7 +78,9 @@ function Contact() {
         <section className="glass relative overflow-hidden rounded-2xl">
           <div className="h-[340px] sm:h-[440px]">
             <ClientOnly>
-              <GlobeScene />
+              <Suspense fallback={null}>
+                <GlobeScene />
+              </Suspense>
             </ClientOnly>
           </div>
           <div className="border-t border-border p-7">

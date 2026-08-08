@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { lazy, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { FiArrowUpRight, FiGithub, FiLinkedin } from "react-icons/fi";
 import { ClientOnly } from "@/components/ClientOnly";
 import { profile, stats } from "@/data/portfolio";
@@ -63,7 +63,9 @@ function Index() {
       <div className="tech-grid absolute inset-0" aria-hidden />
       <div className="absolute inset-0">
         <ClientOnly>
-          <HeroScene />
+          <Suspense fallback={null}>
+            <HeroScene />
+          </Suspense>
         </ClientOnly>
       </div>
       <div
