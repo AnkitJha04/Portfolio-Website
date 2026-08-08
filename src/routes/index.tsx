@@ -77,7 +77,7 @@ function Index() {
         }}
       />
 
-      <div className="pointer-events-none relative z-10 flex min-h-screen flex-col justify-between px-5 pt-32 pb-32 sm:px-10 sm:pt-36">
+      <div className="pointer-events-none relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col justify-between px-5 pt-32 pb-16 sm:px-10 sm:pt-36">
         <div className="animate-rise max-w-4xl">
           <p className="font-mono text-[11px] tracking-[0.45em] text-muted-foreground uppercase">
             Autonomous Systems / Embedded AI / Kinematics
@@ -128,9 +128,14 @@ function Index() {
           </div>
         </div>
 
-        <div className="glass animate-rise mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-xl sm:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="px-5 py-5 sm:px-7 sm:py-6">
+        <div className="glass animate-rise mt-16 grid grid-cols-2 overflow-hidden rounded-2xl sm:grid-cols-4">
+          {stats.map((s, i) => (
+            <div
+              key={s.label}
+              className={`px-5 py-5 sm:px-7 sm:py-6 ${
+                i % 2 === 0 ? "border-r border-border" : ""
+              } ${i < 2 ? "border-b border-border sm:border-b-0" : ""} sm:border-r sm:last:border-r-0`}
+            >
               <p className="font-display text-2xl font-bold sm:text-3xl">{s.value}</p>
               <p className="mt-1 font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
                 {s.label}

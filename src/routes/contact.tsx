@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { ClientOnly } from "@/components/ClientOnly";
 import { PageShell } from "@/components/PageShell";
 import { profile } from "@/data/portfolio";
+import { supabase } from "@/integrations/supabase/client";
 
 const GlobeScene = lazy(() => import("@/components/three/GlobeScene"));
 
@@ -50,14 +51,21 @@ function Contact() {
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
 
-  // Wire EmailJS here (emailjs.send) once service/template IDs are available.
   const onSubmit = async (values: FormValues) => {
-    const body = `${values.message}\n\n— ${values.name} (${values.email})`;
-    window.location.href = `mailto:${profile.contact.email}?subject=${encodeURIComponent(
-      values.subject,
-    )}&body=${encodeURIComponent(body)}`;
+    const { error } = await supabase.from("contact_messages").insert({
+      name: values.name,
+      email: values.email,
+      subject: values.subject,
+      message: values.message,
+    });
+
+    if (error) {
+      toast.error("Message could not be sent. Please email me directly.");
+      return;
+    }
+
     setSent(true);
-    toast.success("Transmission ready — your mail client is opening.");
+    toast.success("Message received — I'll reply to your email soon.");
     reset();
   };
 
@@ -147,8 +155,16 @@ function Contact() {
               className="magnetic inline-flex w-full items-center justify-center gap-2 rounded-md px-6 py-3.5 font-display text-xs font-semibold tracking-[0.2em] text-primary-foreground uppercase disabled:opacity-60"
               style={{ background: "var(--gradient-neon)" }}
             >
-              <FiSend className="h-4 w-4" /> {sent ? "Send another" : "Transmit"}
+              <FiSend className="h-4 w-4" />{" "}
+              {isSubmitting ? "Sending…" : sent ? "Send another" : "Send message"}
             </button>
+            <p className="font-mono text-[10px] leading-relaxed tracking-[0.15em] text-muted-foreground uppercase">
+              Messages are delivered to my inbox. You can also write directly to{" "}
+              <a className="text-primary" href={`mailto:${profile.contact.email}`}>
+                {profile.contact.email}
+              </a>
+              .
+            </p>
           </form>
         </section>
       </div>

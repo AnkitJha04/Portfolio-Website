@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
 import { awards, papers } from "@/data/portfolio";
+import triphibiousImg from "@/assets/triphibious.jpg";
 
 export const Route = createFileRoute("/research")({
   head: () => ({
@@ -28,6 +29,20 @@ function Research() {
       title="Research & Achievements"
       intro="Papers in progress at the intersection of multi-domain mobility and neural human-machine interaction, alongside national competition results."
     >
+      <div className="glass mb-12 overflow-hidden rounded-2xl">
+        <img
+          src={triphibiousImg}
+          alt="Concept render of a multi-domain triphibious robot on a technical grid"
+          width={1200}
+          height={800}
+          loading="lazy"
+          className="h-56 w-full object-cover sm:h-80"
+        />
+        <p className="border-t border-border px-6 py-4 font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
+          Concept render — multi-domain mobility study (illustrative)
+        </p>
+      </div>
+
       <section>
         <h2 className="font-mono text-[11px] tracking-[0.35em] text-muted-foreground uppercase">
           Papers

@@ -1,28 +1,8 @@
-import { useEffect, useState } from "react";
 import { FiMoon, FiSun } from "react-icons/fi";
-
-function apply(theme: "dark" | "light") {
-  const root = document.documentElement;
-  root.classList.toggle("dark", theme === "dark");
-  root.classList.toggle("light", theme === "light");
-}
+import { useTheme } from "@/hooks/useTheme";
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
-
-  useEffect(() => {
-    const stored = localStorage.getItem("aj-theme");
-    const next = stored === "light" ? "light" : "dark";
-    setTheme(next);
-    apply(next);
-  }, []);
-
-  const toggle = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    apply(next);
-    localStorage.setItem("aj-theme", next);
-  };
+  const { theme, toggle } = useTheme();
 
   return (
     <button

@@ -12,7 +12,7 @@ export function PageShell({
   children: ReactNode;
 }) {
   return (
-    <main className="tech-grid relative min-h-screen px-5 pt-28 pb-32 sm:px-10">
+    <main className="tech-grid relative px-5 pt-28 pb-16 sm:px-10">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 h-[520px] opacity-60"
