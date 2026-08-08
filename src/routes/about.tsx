@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { FiDownload } from "react-icons/fi";
 import { PageShell } from "@/components/PageShell";
 import { education, profile, skillMatrix, stats } from "@/data/portfolio";
+import workbenchImg from "@/assets/workbench.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -25,6 +26,20 @@ export const Route = createFileRoute("/about")({
 function About() {
   return (
     <PageShell eyebrow="Profile / 01" title="About & Interactive Resume" intro={profile.bio}>
+      <div className="glass mb-12 overflow-hidden rounded-2xl">
+        <img
+          src={workbenchImg}
+          alt="Engineering workbench with oscilloscope, custom PCBs and a drone frame"
+          width={1400}
+          height={900}
+          loading="lazy"
+          className="h-56 w-full object-cover sm:h-80"
+        />
+        <p className="border-t border-border px-6 py-4 font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
+          Bench setup — hardware bring-up, firmware debugging and PCB validation
+        </p>
+      </div>
+
       <button
         type="button"
         onClick={() => window.print()}
