@@ -318,3 +318,63 @@ html.light {
 @utility animate-rise {
   animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* ---- Print / CV output ---------------------------------------------- */
+.print-doc {
+  display: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-doc {
+    display: block;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 0;
+    color: #111;
+    background: #fff;
+    font-family: var(--font-sans);
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+  .print-doc h1 {
+    font-size: 22pt;
+    margin: 0 0 2pt;
+    letter-spacing: 0.02em;
+  }
+  .print-doc .role {
+    font-weight: 600;
+    margin: 0 0 4pt;
+  }
+  .print-doc .meta {
+    font-size: 9pt;
+    color: #444;
+    margin: 0 0 10pt;
+  }
+  .print-doc h2 {
+    font-size: 11pt;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    border-bottom: 1px solid #999;
+    padding-bottom: 2pt;
+    margin: 12pt 0 6pt;
+  }
+  .print-doc p {
+    margin: 0 0 5pt;
+  }
+  .print-doc ul {
+    margin: 0 0 5pt 14pt;
+    padding: 0;
+  }
+  .print-doc li {
+    margin-bottom: 3pt;
+  }
+  .print-doc section {
+    break-inside: avoid;
+  }
+  @page {
+    margin: 14mm;
+  }
+}

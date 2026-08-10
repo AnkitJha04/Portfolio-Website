@@ -1,86 +1,60 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
+import { ExpandableCardGrid } from "@/components/ExpandableCard";
 import { projects } from "@/data/portfolio";
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
-      { title: "Featured Systems — Ankit Jha" },
+      { title: "Projects — Autonomous & Embedded Systems | Ankit Jha" },
       {
         name: "description",
         content:
-          "Featured engineering systems: LiteWing autonomous drone, Forge local AI agent, EEG cognitive tracking, AgriVision, kinematic HMI and a C# kinematics engine.",
+          "Software and hardware systems by Ankit Jha: Forge local AI agent, CodeChat, AstroView, Ecogaurd, LiteWing drone, aeroponics tower, NeuroMentor and more.",
       },
-      { property: "og:title", content: "Featured Systems — Ankit Jha" },
+      { property: "og:title", content: "Projects — Ankit Jha" },
       {
         property: "og:description",
-        content: "Six flagship robotics, embedded and AI systems built end to end.",
+        content: "Ten software and hardware systems built end to end.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Projects,
 });
 
+const groups = ["Software Systems", "Hardware & Embedded"] as const;
+
 function Projects() {
   return (
     <PageShell
-      eyebrow="Systems / 03"
-      title="Featured Systems"
-      intro="Hardware, firmware, perception and control — built end to end, from schematic to deployed intelligence."
+      eyebrow="Systems / 04"
+      title="Projects"
+      intro="Click any system to expand it into a full brief — software agents, perception stacks and custom hardware."
     >
-      <div className="grid gap-6 lg:grid-cols-2">
-        {projects.map((p, i) => (
-          <article
-            key={p.id}
-            className="glass tilt-card group relative overflow-hidden rounded-2xl"
-          >
-            <div className="relative h-56 overflow-hidden sm:h-64">
-              <img
-                src={p.image}
-                alt={`${p.title} — ${p.category}`}
-                loading="lazy"
-                className="h-full w-full object-cover opacity-70 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-90"
-              />
-              <div
-                aria-hidden
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(180deg, transparent 20%, color-mix(in oklab, var(--background) 92%, transparent))",
-                }}
-              />
-              <div
-                aria-hidden
-                className="animate-scan absolute inset-x-0 top-0 h-16 opacity-0 group-hover:opacity-60"
-                style={{
-                  background:
-                    "linear-gradient(180deg, transparent, color-mix(in oklab, var(--glow-primary) 35%, transparent), transparent)",
-                }}
-              />
-              <span className="absolute top-4 left-5 font-mono text-[10px] tracking-[0.3em] text-primary uppercase">
-                SYS_{String(i + 1).padStart(2, "0")} / {p.category}
-              </span>
-            </div>
-            <div className="p-7">
-              <h2 className="text-2xl font-semibold">{p.title}</h2>
-              <div className="neon-rule mt-4" />
-              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-                {p.description}
-              </p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {p.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="glass-soft rounded-md px-3 py-1.5 font-mono text-[10px] tracking-[0.15em] uppercase"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
+      {groups.map((group, gi) => (
+        <section key={group} className={gi === 0 ? "" : "mt-16"}>
+          <h2 className="font-mono text-[11px] tracking-[0.35em] text-muted-foreground uppercase">
+            {group}
+          </h2>
+          <div className="neon-rule mt-4 mb-8" />
+          <ExpandableCardGrid
+            items={projects
+              .filter((p) => p.group === group)
+              .map((p) => ({
+                id: p.id,
+                title: p.title,
+                meta: group,
+                oneLiner: p.oneLiner,
+                detail: p.detail,
+                tags: p.tags,
+                image: p.image,
+              }))}
+            className="grid gap-6 md:grid-cols-2 xl:grid-cols-3"
+          />
+        </section>
+      ))}
     </PageShell>
   );
 }

@@ -4,6 +4,10 @@ import neuroImg from "@/assets/neuro.jpg";
 import agrivisionImg from "@/assets/agrivision.jpg";
 import hmiImg from "@/assets/hmi.jpg";
 import kinematicsImg from "@/assets/kinematics.jpg";
+import codechatImg from "@/assets/codechat.jpg";
+import astroviewImg from "@/assets/astroview.jpg";
+import ecoguardImg from "@/assets/ecoguard.jpg";
+import falldetectorImg from "@/assets/falldetector.jpg";
 
 export const profile = {
   name: "ANKIT JHA",
@@ -12,11 +16,10 @@ export const profile = {
   tagline: "Automation & Robotics Engineer | Autonomous Systems Architect",
   roles: [
     "Automation & Robotics Engineer",
-    "Autonomous Systems Architect",
-    "Embedded AI Developer",
-    "Hardware & PCB Designer",
+    "Building Autonomous Systems",
+    "Architecting the Future",
   ],
-  bio: "I am an Automation & Robotics Engineering student at VESIT (graduating May 2027), working across autonomous systems, embedded AI and kinematics. My work spans custom PCB hardware and drone flight-control firmware through to machine learning models for perception and control, with a focus on building complete, working systems rather than isolated demos.",
+  bio: "Born in Darbhanga, Bihar, and based in Navi Mumbai, my journey is driven by a relentless curiosity to bridge software intelligence with mechanical capability. As an Automation & Robotics Engineering student, I build end-to-end intelligent systems—from custom PCB hardware and embedded C to large-scale AI models. My mission is to engineer the tools and autonomous systems that will define the next century of human progress.",
   contact: {
     phone: "+91 9867029717",
     email: "ankitjha2707@gmail.com",
@@ -27,10 +30,10 @@ export const profile = {
 } as const;
 
 export const stats = [
-  { value: "9.32", label: "CGPA" },
-  { value: "1.5+", label: "Years Experience" },
+  { value: "9.32", label: "Current CGPA" },
+  { value: "4", label: "Internships" },
   { value: "02", label: "Papers in Progress" },
-  { value: "50+", label: "Projects" },
+  { value: "10+", label: "Systems Built" },
 ] as const;
 
 export const skillMatrix = [
@@ -39,6 +42,7 @@ export const skillMatrix = [
     code: "HW",
     items: [
       "KiCAD",
+      "Altium",
       "ESP32",
       "STM32",
       "FPGA",
@@ -78,74 +82,103 @@ export const education = {
   institution: "Vivekanand Education Society's Institute of Technology (VESIT)",
   period: "Graduating May 2027",
   cgpa: "9.32 CGPA",
-  roles: [
-    "First Year Class Representative",
-    "Technical Officer — ISA VESIT",
-    "Graphics Co-ordinator — ISA VESIT",
-    "Hackathon Hardware Committee",
+  semesters: [
+    { term: "Sem 1", sgpi: 9.45 },
+    { term: "Sem 2", sgpi: 8.59 },
+    { term: "Sem 3", sgpi: 9.8 },
+    { term: "Sem 4", sgpi: 9.52 },
+    { term: "Sem 5", sgpi: 9.05 },
+    { term: "Sem 6", sgpi: 9.5 },
+  ],
+  exams: [
+    { name: "JEE Mains 2023", result: "78 percentile" },
+    { name: "MHTCET 2023", result: "90 percentile" },
+  ],
+  timeline: [
+    {
+      title: "B.E. Automation and Robotics",
+      place: "VESIT, Mumbai",
+      period: "Graduating May 2027",
+      detail: "Current CGPA 9.32 across six completed semesters.",
+    },
+    {
+      title: "Higher Secondary (12th), CBSE",
+      place: "Apeejay School, Nerul",
+      period: "Class XII",
+      detail: "80% aggregate.",
+    },
+    {
+      title: "Secondary (10th), ICSE",
+      place: "Ryan International School, Nerul",
+      period: "Class X",
+      detail: "85% aggregate.",
+    },
+  ],
+  leadership: [
+    "Class Representative — 1 year",
+    "ISA Student Council — Graphics Coordinator, 1 year",
+    "ISA Student Council — Jr. Technical Head, 1 year",
   ],
 } as const;
 
 export type ExperienceEntry = {
+  id: string;
   company: string;
   role: string;
   period: string;
-  summary: string;
-  highlights: string[];
+  oneLiner: string;
+  detail: string;
   stack: string[];
 };
 
 export const experience: ExperienceEntry[] = [
   {
+    id: "pathx",
     company: "PathX",
     role: "Founding Hardware Intern",
-    period: "Summer 2024",
-    summary:
-      "Architected end-to-end drone infrastructure for logistics and defense applications.",
-    highlights: [
-      "Architected end-to-end drone infrastructure for logistics and defense.",
-      "Built backend evaluation pipelines using FastAPI and Docker.",
-      "Owned hardware selection, bring-up and airframe validation as founding hardware hire.",
-    ],
-    stack: ["Drones", "FastAPI", "Docker", "Flight Hardware"],
+    period: "Jun 2026 – Present",
+    oneLiner: "Architecting end-to-end drone infrastructure.",
+    detail:
+      "Architecting end-to-end drone infrastructure and foundational hardware systems as the founding hardware hire.",
+    stack: ["Drones", "Hardware Architecture", "Systems Bring-up"],
   },
   {
-    company: "Prosmart Concepts",
-    role: "Hardware R&D Intern",
-    period: "7 Months",
-    summary:
-      "Led development of a medical-grade Light Therapy device from concept to validation.",
-    highlights: [
-      "Led development of a medical-grade Light Therapy device.",
-      "Integrated quad-band LED arrays with precise driver control.",
-      "Implemented ultrasonic sensing for distance-safe dosage control.",
-    ],
-    stack: ["Embedded C", "PCB Design", "Sensors", "Medical Devices"],
+    id: "hydralite",
+    company: "Hydralite PVT Ltd",
+    role: "Electronics MedTech Project Intern",
+    period: "Dec 2025 – Jun 2026",
+    oneLiner: "Hardware for medical applications with real-time control.",
+    detail:
+      "Engineered advanced hardware solutions for medical applications, integrating sensors and real-time control.",
+    stack: ["Embedded C", "PCB Design", "Sensors", "MedTech"],
   },
   {
+    id: "acceluss",
     company: "Acceluss Robotics",
     role: "Robotics Software Intern",
-    period: "2024",
-    summary:
-      "Engineered dual-software cobot control interfaces and camera-based teleoperation.",
-    highlights: [
-      "Engineered dual-software cobot control interfaces (Jog, Blockly, Script).",
-      "Built a 3D workspace teleoperation system using single-camera fingertip tracking.",
-      "Bridged perception output to real-time manipulator control.",
-    ],
-    stack: ["Robotics", "Computer Vision", "Cobots", "Teleoperation"],
+    period: "Aug 2025 – Jan 2026",
+    oneLiner: "Robotic arm control via vision, telemetry and kinematics.",
+    detail:
+      "Developed precise robotic arm control software utilizing single-camera computer vision, gyroscope telemetry, and intricate kinematics.",
+    stack: ["Computer Vision", "Kinematics", "Telemetry", "Robotics"],
   },
   {
-    company: "Independent Consultant",
-    role: "AI, Vision & Embedded Systems",
-    period: "Present",
-    summary:
-      "Delivering custom AI, computer vision, and embedded systems solutions for global clients.",
-    highlights: [
-      "Custom AI and computer vision deployments for global clients.",
-      "Embedded systems design from schematic to firmware.",
-      "End-to-end delivery: research, prototype, production hand-off.",
-    ],
+    id: "younity",
+    company: "Younity.in",
+    role: "Business Strategy Intern",
+    period: "Aug 2024 – Sep 2024",
+    oneLiner: "Business development strategy execution.",
+    detail: "Executed business development strategies; earned CSR Certificate.",
+    stack: ["Strategy", "Business Development"],
+  },
+  {
+    id: "freelance",
+    company: "Freelance / Fiverr",
+    role: "Autonomous & AI Solutions",
+    period: "Ongoing",
+    oneLiner: "Custom autonomous and AI solutions for global clients.",
+    detail:
+      "Actively delivering custom autonomous and AI solutions for global clients, from research and prototyping through to hand-off.",
     stack: ["AI", "Computer Vision", "Embedded", "Consulting"],
   },
 ];
@@ -153,141 +186,200 @@ export const experience: ExperienceEntry[] = [
 export type Project = {
   id: string;
   title: string;
-  category: string;
-  description: string;
+  group: "Software Systems" | "Hardware & Embedded";
+  oneLiner: string;
+  detail: string;
   tags: string[];
-  /**
-   * Midjourney prompt to generate a bespoke asset for this system.
-   */
-  midjourneyPrompt: string;
   image: string;
 };
 
 export const projects: Project[] = [
   {
-    id: "litewing",
-    title: "LiteWing ESP32 Autonomous Drone",
-    category: "Aerial Autonomy",
-    description:
-      "Custom UAV with a bespoke KiCad PCB layout, programmed using custom-built flight control firmware written entirely from scratch.",
-    tags: ["ESP32", "KiCAD", "Flight Firmware", "Control Theory"],
-    // Prompt: Cinematic macro photography of a custom ESP32 drone flight controller PCB, neon blue traces, carbon fibre airframe, dark lab background, 8k, Unreal Engine 5
-    midjourneyPrompt:
-      "Cinematic macro photography of a custom ESP32 drone flight controller PCB, neon blue traces, carbon fibre airframe, dark lab background, 8k, Unreal Engine 5",
-    image: litewingImg,
-  },
-  {
     id: "forge",
-    title: "Forge — Local AI Artificer",
-    category: "Autonomous Agents",
-    description:
-      "Autonomous coding agent for offline codebase refactoring, built as a secure, standalone executable utilizing local LLMs.",
+    title: "Forge",
+    group: "Software Systems",
+    oneLiner: "Autonomous local agent for secure codebase editing.",
+    detail:
+      "Inspired by Cursor, Forge is a highly secure code editing agent. Engineered as a strict standalone build with no virtual environment (venv) overhead, featuring a custom logo. It utilizes fully offline local LLMs configured to guarantee full, comprehensive responses (eliminating single-character generation bugs) for ultimate data privacy.",
     tags: ["Local LLMs", "Ollama", "Python", "Developer Tools"],
-    // Prompt: Dark futuristic terminal interface forging code, molten blue light, holographic UI panels, cinematic, 8k, Unreal Engine 5
-    midjourneyPrompt:
-      "Dark futuristic terminal interface forging code, molten blue light, holographic UI panels, cinematic, 8k, Unreal Engine 5",
     image: forgeImg,
   },
   {
-    id: "neuro",
-    title: "Neuro-Cognitive Tracking System",
-    category: "Human-Machine Interface",
-    description:
-      "EEG-based platform tracking mental focus, integrating AI audio transcription and a multitasking intelligent voice assistant.",
-    tags: ["EEG", "Signal Processing", "NLP", "Voice AI"],
-    // Prompt: Cinematic shot of an EEG headset with glowing neural signal visualisation, deep space blue lab, volumetric light, 8k, Unreal Engine 5
-    midjourneyPrompt:
-      "Cinematic shot of an EEG headset with glowing neural signal visualisation, deep space blue lab, volumetric light, 8k, Unreal Engine 5",
-    image: neuroImg,
+    id: "codechat",
+    title: "CodeChat",
+    group: "Software Systems",
+    oneLiner: "Secure AI chat model ecosystem for team codebases.",
+    detail:
+      "A privacy-focused system tailored for engineering teams to securely explain, query, and collaborate on complex codebases locally.",
+    tags: ["Local LLMs", "Privacy", "Developer Tools"],
+    image: codechatImg,
   },
   {
-    id: "agrivision",
-    title: "AgriVision Automation",
-    category: "Applied Deep Learning",
-    description:
-      "Automated farming assistant utilizing deep learning to track crop health, freshness, and diseases in real-time.",
-    tags: ["TensorFlow", "OpenCV", "Edge AI", "Agritech"],
-    // Prompt: Autonomous agricultural robot scanning crops with laser grid, dusk lighting, cinematic realism, 8k, Unreal Engine 5
-    midjourneyPrompt:
-      "Autonomous agricultural robot scanning crops with laser grid, dusk lighting, cinematic realism, 8k, Unreal Engine 5",
-    image: agrivisionImg,
+    id: "astroview",
+    title: "Aerogaurd & AstroView",
+    group: "Software Systems",
+    oneLiner: "Tactical space intelligence and climate telemetry systems.",
+    detail:
+      "Transforms raw orbital telemetry and NASA API data (APOD, DONKI) into actionable insights for disaster management, precision agriculture, and celestial tracking.",
+    tags: ["NASA APIs", "Telemetry", "Data Visualisation"],
+    image: astroviewImg,
+  },
+  {
+    id: "ecoguard",
+    title: "Ecogaurd",
+    group: "Software Systems",
+    oneLiner: "AI-driven smart city predictive pollution platform.",
+    detail:
+      "Predicts air pollution 12 hours in advance based on environmental conditions. Automatically triggers preventative actions like traffic rerouting and dust suppression.",
+    tags: ["Machine Learning", "Smart City", "Forecasting"],
+    image: ecoguardImg,
   },
   {
     id: "kinematic-hmi",
     title: "Precision Kinematic HMI",
-    category: "Perception & Control",
-    description:
-      "Low-latency human-machine interface tracking index fingers using Python and MediaPipe for ROS2 robotic arm integration.",
+    group: "Software Systems",
+    oneLiner: "Real-time human-machine interface for robotic tracking.",
+    detail:
+      "Engineered strictly with Python and MediaPipe for low-latency index-finger tracking, entirely bypassing web-based alternatives for direct ROS2 robotic arm integration.",
     tags: ["MediaPipe", "ROS2", "Python", "Teleoperation"],
-    // Prompt: Human hand controlling a robotic arm through glowing motion-tracking skeleton overlay, dark studio, neon blue, 8k, Unreal Engine 5
-    midjourneyPrompt:
-      "Human hand controlling a robotic arm through glowing motion-tracking skeleton overlay, dark studio, neon blue, 8k, Unreal Engine 5",
     image: hmiImg,
   },
   {
-    id: "roc-kinematics",
-    title: "ROC 2025 Kinematics Engine",
-    category: "Simulation",
-    description:
-      "C# physics engine generating real-time torque heatmaps and reachability analysis for multi-link robotic arms.",
-    tags: ["C#", "Kinematics", "Simulation", "Heatmaps"],
-    // Prompt: Technical 3D visualisation of a robotic arm reachability heatmap, violet and blue gradient volumetric cloud, dark grid floor, 8k
-    midjourneyPrompt:
-      "Technical 3D visualisation of a robotic arm reachability heatmap, violet and blue gradient volumetric cloud, dark grid floor, 8k",
+    id: "litewing",
+    title: "LiteWing ESP32 Autonomous Drone",
+    group: "Hardware & Embedded",
+    oneLiner: "Custom-built UAV with bespoke firmware.",
+    detail:
+      "Features a custom KiCad PCB layout. Programmed using highly optimized, custom flight control firmware crafted entirely from scratch—strictly avoiding pre-existing distributions—for high-precision autonomous flight.",
+    tags: ["ESP32", "KiCAD", "Flight Firmware", "Control Theory"],
+    image: litewingImg,
+  },
+  {
+    id: "aeroponics",
+    title: "AI Enabled Aeroponics Tower",
+    group: "Hardware & Embedded",
+    oneLiner: "Fully automated, AI-monitored botanical growth tower.",
+    detail:
+      "Closed-loop system that autonomously grows, maintains, and harvests plants, utilizing embedded CV for real-time health monitoring.",
+    tags: ["Embedded CV", "Automation", "Agritech"],
+    image: agrivisionImg,
+  },
+  {
+    id: "neuromentor",
+    title: "NeuroMentor",
+    group: "Hardware & Embedded",
+    oneLiner: "EEG-based student mental health and focus tracking.",
+    detail:
+      "Hardware headset monitoring cognitive focus via EEG, accompanied by a study support app featuring AI-driven audio transcription.",
+    tags: ["EEG", "Signal Processing", "Voice AI"],
+    image: neuroImg,
+  },
+  {
+    id: "fall-detector",
+    title: "AI Fall Detector",
+    group: "Hardware & Embedded",
+    oneLiner: "Haptic and audio-cue enabled emergency response device.",
+    detail:
+      "Detects falls, alerts medical services, and uniquely provides real-time haptic feedback and audio cues to keep the patient conscious until help arrives.",
+    tags: ["Sensor Fusion", "Embedded", "Healthcare"],
+    image: falldetectorImg,
+  },
+  {
+    id: "rovers",
+    title: "Competitive Robotics & Rovers",
+    group: "Hardware & Embedded",
+    oneLiner: "Custom rovers for soccer, racing, and sumo.",
+    detail:
+      "Engineered diverse rover architectures. Includes highly optimized line-followers utilizing forward-only correction algorithms (excluding reverse movement) for maximum track efficiency.",
+    tags: ["Control Algorithms", "Mechatronics", "Competition"],
     image: kinematicsImg,
   },
 ];
 
 export const papers = [
   {
-    title: "Triphibious Robotics",
-    field: "Multi-domain Mobility & Control",
-    status: "In Progress",
+    title: "EEG-Based Mental Health Monitoring",
+    field: "Neuro-Cognitive Human-Machine Interfaces",
+    status: "Ongoing",
     abstract:
-      "Locomotion and control architecture for a platform operating across land, water and air domains with unified state estimation.",
+      "Ongoing paper on neuro-cognitive human-machine interfaces, using EEG signals to monitor focus and mental state.",
   },
   {
-    title: "EEG-Based Mental Analysis",
-    field: "Human-Machine Interaction & Signal Processing",
-    status: "In Progress",
+    title: "Triphibious Robot",
+    field: "Multi-domain Mobility & Control",
+    status: "Ongoing",
     abstract:
-      "Focus and cognitive-load classification from EEG signals, applied to adaptive human-machine interfaces.",
+      "Ongoing paper detailing a unified robotic architecture capable of seamless traversal across air, land, and water surfaces.",
   },
 ] as const;
+
+export const persona = {
+  technicalStrengths: [
+    { label: "PCB Designing (KiCad / Altium)", score: 92 },
+    { label: "Sensor Fusion & Real-time Control", score: 88 },
+    { label: "3D Modelling (Fusion360, Blender)", score: 84 },
+    { label: "Full-stack Hardware (ESP32, MCUs)", score: 90 },
+  ],
+  softStrengths: [
+    "Highly adaptive",
+    "Patient problem-solver",
+    "Technically eager to learn",
+    "Proven team leadership",
+  ],
+  weaknesses: [
+    "Extreme perfectionist.",
+    "Highly sensitive to environmental dynamics — momentum can dip if the working environment lacks inspiration or technical rigor.",
+  ],
+} as const;
 
 export const awards = [
   {
     place: "4th Place",
     title: "ROC 2025 National Robotics Hackathon",
-    detail: "IIT Delhi",
-  },
-  {
-    place: "Top 50",
-    title: "KJ Somaiya Hackathon",
-    detail: "National Finalist out of 300+ teams",
+    detail: "IIT Delhi — Top Winner category.",
   },
   {
     place: "2nd Place",
-    title: "HackAiThon",
-    detail: "AQI Prediction Engine",
+    title: "Ves HackIt 2025",
+    detail: "Intercollege hackathon.",
   },
   {
     place: "2nd Place",
-    title: "VES Hack It",
-    detail: "Intercollege Hackathon",
+    title: "HackAiThon 2026",
+    detail: "Intracollege AI hackathon.",
   },
   {
     place: "Finalist",
     title: "Invictus Hackathon",
-    detail: "AstroView Space & Climate Engine",
+    detail: "AstroView space & climate engine.",
+  },
+  {
+    place: "Top 50",
+    title: "KJ Somaiya Hackathon",
+    detail: "National finalist.",
   },
 ] as const;
+
+export const coverLetter = `Dear Hiring Team,
+
+I am Ankit Jha, an Automation & Robotics Engineering student at VESIT (graduating May 2027), currently working as a founding hardware intern at PathX. My work sits at the boundary between software intelligence and mechanical capability: custom PCB hardware and embedded C on one side, computer vision and local AI models on the other.
+
+Across internships at PathX, Hydralite and Acceluss Robotics I have taken systems from schematic to working prototype — drone infrastructure, medical electronics with real-time control, and robotic arm control driven by single-camera vision and kinematics. Alongside that I build my own systems: a from-scratch ESP32 flight controller, an EEG focus-tracking headset, and offline AI agents for secure codebase work.
+
+I care about complete, working systems rather than isolated demos, and I am looking for roles and research environments with genuine technical rigor where I can keep building at that level.
+
+Thank you for your time and consideration.
+
+Ankit Jha
+Navi Mumbai, India`;
 
 export const navItems = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
+  { to: "/education", label: "Education" },
   { to: "/experience", label: "Experience" },
-  { to: "/projects", label: "Systems" },
+  { to: "/projects", label: "Projects" },
   { to: "/research", label: "Research" },
+  { to: "/persona", label: "Persona" },
   { to: "/contact", label: "Contact" },
 ] as const;

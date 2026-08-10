@@ -3,11 +3,19 @@ import { lazy, Suspense, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { FiGithub, FiLinkedin, FiMail, FiMapPin, FiPhone, FiSend } from "react-icons/fi";
+import {
+  FiDownload,
+  FiGithub,
+  FiLinkedin,
+  FiMail,
+  FiMapPin,
+  FiPhone,
+  FiSend,
+} from "react-icons/fi";
 import { toast } from "sonner";
 import { ClientOnly } from "@/components/ClientOnly";
 import { PageShell } from "@/components/PageShell";
-import { profile } from "@/data/portfolio";
+import { coverLetter, profile } from "@/data/portfolio";
 import { supabase } from "@/integrations/supabase/client";
 
 const GlobeScene = lazy(() => import("@/components/three/GlobeScene"));
@@ -15,17 +23,19 @@ const GlobeScene = lazy(() => import("@/components/three/GlobeScene"));
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Ankit Jha, Robotics Engineer" },
+      { title: "Contact & CV — Ankit Jha, Robotics Engineer" },
       {
         name: "description",
         content:
-          "Contact Ankit Jha in Navi Mumbai for autonomous systems, embedded AI, computer vision and custom hardware engagements.",
+          "Contact Ankit Jha in Navi Mumbai for robotics, embedded AI and computer vision work. Read the cover letter and download the CV.",
       },
-      { property: "og:title", content: "Contact Ankit Jha" },
+      { property: "og:title", content: "Contact & CV — Ankit Jha" },
       {
         property: "og:description",
-        content: "Reach out for robotics, embedded AI and computer vision projects.",
+        content: "Cover letter, downloadable CV and a direct message channel.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Contact,
@@ -70,21 +80,36 @@ function Contact() {
   };
 
   const channels = [
-    { icon: FiPhone, label: "Phone", value: profile.contact.phone, href: `tel:${profile.contact.phone.replace(/\s/g, "")}` },
-    { icon: FiMail, label: "Email", value: profile.contact.email, href: `mailto:${profile.contact.email}` },
+    {
+      icon: FiPhone,
+      label: "Phone",
+      value: profile.contact.phone,
+      href: `tel:${profile.contact.phone.replace(/\s/g, "")}`,
+    },
+    {
+      icon: FiMail,
+      label: "Email",
+      value: profile.contact.email,
+      href: `mailto:${profile.contact.email}`,
+    },
     { icon: FiGithub, label: "GitHub", value: "AnkitJha04", href: profile.contact.github },
-    { icon: FiLinkedin, label: "LinkedIn", value: "ankitjha2707", href: profile.contact.linkedin },
+    {
+      icon: FiLinkedin,
+      label: "LinkedIn",
+      value: "ankitjha2707",
+      href: profile.contact.linkedin,
+    },
   ];
 
   return (
     <PageShell
-      eyebrow="Uplink / 05"
-      title="Contact"
-      intro="Open to robotics, embedded AI, computer vision and hardware engagements — worldwide, from Navi Mumbai."
+      eyebrow="Uplink / 07"
+      title="Contact & Resume"
+      intro="Open to robotics, embedded AI and computer vision roles and collaborations — worldwide, from Navi Mumbai."
     >
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="glass relative overflow-hidden rounded-2xl">
-          <div className="h-[340px] sm:h-[440px]">
+          <div className="h-[320px] sm:h-[420px]">
             <ClientOnly>
               <Suspense fallback={null}>
                 <GlobeScene />
@@ -114,40 +139,90 @@ function Contact() {
                 </a>
               ))}
             </div>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="magnetic mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md px-5 py-3.5 font-display text-xs font-semibold tracking-[0.2em] text-primary-foreground uppercase"
+              style={{ background: "var(--gradient-neon)" }}
+            >
+              <FiDownload className="h-4 w-4" /> Download CV / Resume (PDF)
+            </button>
           </div>
         </section>
 
         <section className="glass rounded-2xl p-7 sm:p-9">
-          <h2 className="text-2xl font-semibold">Send a transmission</h2>
+          <h2 className="text-2xl font-semibold">Send a message</h2>
           <div className="neon-rule mt-4" />
           <form onSubmit={handleSubmit(onSubmit)} className="mt-7 space-y-5" noValidate>
             <div>
-              <label htmlFor="name" className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase">
+              <label
+                htmlFor="name"
+                className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase"
+              >
                 Name
               </label>
-              <input id="name" className={`${fieldClass} mt-2`} placeholder="Your name" {...register("name")} />
-              {errors.name && <p className="mt-1.5 text-xs text-destructive">{errors.name.message}</p>}
+              <input
+                id="name"
+                className={`${fieldClass} mt-2`}
+                placeholder="Your name"
+                {...register("name")}
+              />
+              {errors.name && (
+                <p className="mt-1.5 text-xs text-destructive">{errors.name.message}</p>
+              )}
             </div>
             <div>
-              <label htmlFor="email" className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase">
+              <label
+                htmlFor="email"
+                className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase"
+              >
                 Email
               </label>
-              <input id="email" type="email" className={`${fieldClass} mt-2`} placeholder="you@company.com" {...register("email")} />
-              {errors.email && <p className="mt-1.5 text-xs text-destructive">{errors.email.message}</p>}
+              <input
+                id="email"
+                type="email"
+                className={`${fieldClass} mt-2`}
+                placeholder="you@company.com"
+                {...register("email")}
+              />
+              {errors.email && (
+                <p className="mt-1.5 text-xs text-destructive">{errors.email.message}</p>
+              )}
             </div>
             <div>
-              <label htmlFor="subject" className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase">
+              <label
+                htmlFor="subject"
+                className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase"
+              >
                 Subject
               </label>
-              <input id="subject" className={`${fieldClass} mt-2`} placeholder="Project / collaboration" {...register("subject")} />
-              {errors.subject && <p className="mt-1.5 text-xs text-destructive">{errors.subject.message}</p>}
+              <input
+                id="subject"
+                className={`${fieldClass} mt-2`}
+                placeholder="Role / collaboration"
+                {...register("subject")}
+              />
+              {errors.subject && (
+                <p className="mt-1.5 text-xs text-destructive">{errors.subject.message}</p>
+              )}
             </div>
             <div>
-              <label htmlFor="message" className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase">
+              <label
+                htmlFor="message"
+                className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase"
+              >
                 Message
               </label>
-              <textarea id="message" rows={5} className={`${fieldClass} mt-2 resize-none`} placeholder="Tell me about the system you want built." {...register("message")} />
-              {errors.message && <p className="mt-1.5 text-xs text-destructive">{errors.message.message}</p>}
+              <textarea
+                id="message"
+                rows={5}
+                className={`${fieldClass} mt-2 resize-none`}
+                placeholder="Tell me about the system you want built."
+                {...register("message")}
+              />
+              {errors.message && (
+                <p className="mt-1.5 text-xs text-destructive">{errors.message.message}</p>
+              )}
             </div>
             <button
               type="submit"
@@ -159,7 +234,7 @@ function Contact() {
               {isSubmitting ? "Sending…" : sent ? "Send another" : "Send message"}
             </button>
             <p className="font-mono text-[10px] leading-relaxed tracking-[0.15em] text-muted-foreground uppercase">
-              Messages are delivered to my inbox. You can also write directly to{" "}
+              Messages land in my inbox. You can also write directly to{" "}
               <a className="text-primary" href={`mailto:${profile.contact.email}`}>
                 {profile.contact.email}
               </a>
@@ -168,6 +243,23 @@ function Contact() {
           </form>
         </section>
       </div>
+
+      <section className="glass mt-6 rounded-2xl p-7 sm:p-10">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 className="font-display text-2xl font-semibold">Cover Letter</h2>
+          <span className="font-mono text-[10px] tracking-[0.3em] text-primary uppercase">
+            {profile.contact.location}
+          </span>
+        </div>
+        <div className="neon-rule mt-5" />
+        <div className="mt-7 space-y-5">
+          {coverLetter.split("\n\n").map((para) => (
+            <p key={para.slice(0, 24)} className="text-sm leading-relaxed text-foreground/85">
+              {para}
+            </p>
+          ))}
+        </div>
+      </section>
     </PageShell>
   );
 }
