@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Dock } from "@/components/Dock";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ParticleCursor } from "@/components/ParticleCursor";
+import { ResumeDoc } from "@/components/ResumeDoc";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -136,12 +137,15 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ParticleCursor />
-      <Dock />
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-      <SiteFooter />
-      <Toaster />
+      <div className="no-print">
+        <ParticleCursor />
+        <Dock />
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+        <SiteFooter />
+        <Toaster />
+      </div>
+      <ResumeDoc />
     </QueryClientProvider>
   );
 }
