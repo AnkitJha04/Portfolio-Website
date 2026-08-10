@@ -5,15 +5,15 @@ import { FiX } from "react-icons/fi";
 export type ExpandableItem = {
   id: string;
   title: string;
-  subtitle?: string;
-  meta?: string;
+  subtitle?: string | undefined;
+  meta?: string | undefined;
   oneLiner: string;
   detail: string;
-  tags?: readonly string[];
-  image?: string;
+  tags?: readonly string[] | undefined;
+  image?: string | undefined;
 };
 
-function Tags({ tags }: { tags?: readonly string[] }) {
+function Tags({ tags }: { tags?: readonly string[] | undefined }) {
   if (!tags?.length) return null;
   return (
     <div className="mt-5 flex flex-wrap gap-2">

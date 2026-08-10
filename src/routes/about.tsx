@@ -1,23 +1,26 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { FiDownload } from "react-icons/fi";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { FiArrowUpRight } from "react-icons/fi";
 import { PageShell } from "@/components/PageShell";
-import { education, profile, skillMatrix, stats } from "@/data/portfolio";
+import { profile, skillMatrix, stats } from "@/data/portfolio";
+import labImg from "@/assets/lab.jpg";
 import workbenchImg from "@/assets/workbench.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About & Resume — Ankit Jha" },
+      { title: "About Ankit Jha — Automation & Robotics Engineer" },
       {
         name: "description",
         content:
-          "Interactive resume of Ankit Jha: hardware, software, AI/ML and CAD skill matrix, education at VESIT and leadership roles.",
+          "The story and skill matrix of Ankit Jha: hardware, software, AI/ML and CAD capabilities behind end-to-end autonomous systems.",
       },
-      { property: "og:title", content: "About & Interactive Resume — Ankit Jha" },
+      { property: "og:title", content: "About — Ankit Jha" },
       {
         property: "og:description",
-        content: "Skill matrix, education and leadership roles of a robotics engineer.",
+        content: "From Darbhanga to Navi Mumbai — bridging software intelligence with mechanical capability.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: About,
@@ -25,29 +28,40 @@ export const Route = createFileRoute("/about")({
 
 function About() {
   return (
-    <PageShell eyebrow="Profile / 01" title="About & Interactive Resume" intro={profile.bio}>
-      <div className="glass mb-12 overflow-hidden rounded-2xl">
+    <PageShell
+      eyebrow="Profile / 01"
+      title="About"
+      intro="Bridging software intelligence with mechanical capability — from custom PCBs to large-scale AI models."
+    >
+      <div className="glass overflow-hidden rounded-2xl">
         <img
-          src={workbenchImg}
-          alt="Engineering workbench with oscilloscope, custom PCBs and a drone frame"
-          width={1400}
-          height={900}
+          src={labImg}
+          alt="Futuristic robotics research lab with a robotic arm and holographic schematics"
+          width={1200}
+          height={800}
           loading="lazy"
-          className="h-56 w-full object-cover sm:h-80"
+          className="h-60 w-full object-cover sm:h-96"
         />
-        <p className="border-t border-border px-6 py-4 font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
-          Bench setup — hardware bring-up, firmware debugging and PCB validation
-        </p>
+        <div className="border-t border-border p-7 sm:p-9">
+          <p className="text-base leading-relaxed text-foreground/90 sm:text-lg">
+            {profile.bio}
+          </p>
+          <p className="mt-5 font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
+            Environment render — illustrative concept art
+          </p>
+        </div>
       </div>
 
-      <button
-        type="button"
-        onClick={() => window.print()}
-        className="magnetic inline-flex items-center gap-2 rounded-md px-5 py-3 font-display text-xs font-semibold tracking-[0.18em] text-primary-foreground uppercase"
-        style={{ background: "var(--gradient-neon)" }}
-      >
-        <FiDownload className="h-4 w-4" /> Download PDF Resume
-      </button>
+      <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {stats.map((s) => (
+          <div key={s.label} className="glass rounded-xl p-5">
+            <p className="font-display text-2xl font-bold sm:text-3xl">{s.value}</p>
+            <p className="mt-1 font-mono text-[10px] tracking-[0.22em] text-muted-foreground uppercase">
+              {s.label}
+            </p>
+          </div>
+        ))}
+      </div>
 
       <section className="mt-14">
         <h2 className="font-mono text-[11px] tracking-[0.35em] text-muted-foreground uppercase">
@@ -78,47 +92,46 @@ function About() {
         </div>
       </section>
 
-      <section className="mt-14 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-        <article className="glass rounded-xl p-7">
-          <h2 className="font-mono text-[11px] tracking-[0.35em] text-muted-foreground uppercase">
-            Education
-          </h2>
-          <h3 className="mt-4 text-2xl font-semibold">{education.degree}</h3>
-          <p className="mt-2 text-sm text-muted-foreground">{education.institution}</p>
-          <div className="mt-5 flex flex-wrap gap-3 font-mono text-[11px] tracking-[0.2em] text-primary uppercase">
-            <span>{education.period}</span>
-            <span>/</span>
-            <span>{education.cgpa}</span>
-          </div>
-          <ul className="mt-6 space-y-3">
-            {education.roles.map((role) => (
-              <li key={role} className="flex items-start gap-3 text-sm">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-primary" />
-                {role}
-              </li>
-            ))}
-          </ul>
-        </article>
-
-        <article className="glass rounded-xl p-7">
-          <h2 className="font-mono text-[11px] tracking-[0.35em] text-muted-foreground uppercase">
-            Metrics
-          </h2>
-          <dl className="mt-5 space-y-5">
-            {stats.map((s) => (
-              <div key={s.label} className="flex items-baseline justify-between gap-4">
-                <dt className="font-mono text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
-                  {s.label}
-                </dt>
-                <dd className="font-display text-2xl font-bold">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="neon-rule mt-6" />
-          <p className="mt-5 font-mono text-[11px] leading-relaxed text-muted-foreground">
-            BASE: {profile.contact.location}
+      <section className="mt-14 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+        <div className="glass overflow-hidden rounded-2xl">
+          <img
+            src={workbenchImg}
+            alt="Engineering workbench with oscilloscope, custom PCBs and a drone frame"
+            width={1200}
+            height={800}
+            loading="lazy"
+            className="h-56 w-full object-cover sm:h-72"
+          />
+          <p className="border-t border-border px-6 py-4 font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
+            Bench setup — hardware bring-up, firmware debugging and PCB validation
           </p>
-        </article>
+        </div>
+        <div className="glass flex flex-col justify-between rounded-2xl p-7">
+          <div>
+            <h2 className="font-display text-2xl font-semibold">Where to next</h2>
+            <div className="neon-rule mt-4" />
+            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+              The academic record sits on the Education page, the roles on Experience, and the
+              systems themselves on Projects. The Contact page carries my cover letter and a
+              downloadable CV.
+            </p>
+          </div>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link
+              to="/projects"
+              className="magnetic inline-flex items-center gap-2 rounded-md px-5 py-3 font-display text-xs font-semibold tracking-[0.18em] text-primary-foreground uppercase"
+              style={{ background: "var(--gradient-neon)" }}
+            >
+              Projects <FiArrowUpRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/contact"
+              className="glass-soft magnetic inline-flex items-center gap-2 rounded-md px-5 py-3 font-display text-xs font-semibold tracking-[0.18em] uppercase"
+            >
+              Contact & CV
+            </Link>
+          </div>
+        </div>
       </section>
     </PageShell>
   );
