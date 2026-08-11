@@ -43,11 +43,8 @@ export const skillMatrix = [
     code: "HW",
     items: [
       "KiCAD",
-      "Altium",
       "ESP32",
       "STM32",
-      "FPGA",
-      "Verilog",
       "Embedded C",
       "Raspberry Pi",
       "3D Printing",
@@ -57,7 +54,7 @@ export const skillMatrix = [
   {
     category: "Software",
     code: "SW",
-    items: ["Python", "C/C++", "C#", "ROS2", "Dart", "MATLAB", "GNU Octave", "Docker"],
+    items: ["Python", "C/C++", "Dart", "MATLAB", "Docker"],
   },
   {
     category: "AI / ML",
@@ -396,6 +393,11 @@ export const awards = [
     place: "2nd Place",
     title: "HackAiThon 2026",
     detail: "Intracollege AI hackathon.",
+  },
+  {
+    place: "And many more",
+    title: "Other hackathons & competitions",
+    detail: "Additional finalist and shortlisted entries across college and national events.",
   },
 ] as const;
 
