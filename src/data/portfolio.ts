@@ -1,4 +1,5 @@
 import litewingImg from "@/assets/litewing.jpg";
+import mcuImg from "@/assets/workshop-mcu.jpg";
 import forgeImg from "@/assets/forge.jpg";
 import neuroImg from "@/assets/neuro.jpg";
 import agrivisionImg from "@/assets/agrivision.jpg";
@@ -19,7 +20,7 @@ export const profile = {
     "Building Autonomous Systems",
     "Architecting the Future",
   ],
-  bio: "Born in Darbhanga, Bihar, and based in Navi Mumbai, my journey is driven by a relentless curiosity to bridge software intelligence with mechanical capability. As an Automation & Robotics Engineering student, I build end-to-end intelligent systems—from custom PCB hardware and embedded C to large-scale AI models. My mission is to engineer the tools and autonomous systems that will define the next century of human progress.",
+  bio: "Born in Darbhanga, Bihar, and based in Navi Mumbai, my journey is driven by a relentless curiosity to bridge software intelligence with mechanical capability. As an Automation & Robotics Engineering student, I build end-to-end intelligent systems—from custom PCB hardware and embedded programming to large-scale AI models. My mission is to engineer the tools and autonomous systems that will define the next century of human progress.",
   contact: {
     phone: "+91 9867029717",
     email: "ankitjha2707@gmail.com",
@@ -137,20 +138,20 @@ export const experience: ExperienceEntry[] = [
     company: "PathX",
     role: "Founding Hardware Intern",
     period: "Jun 2026 – Present",
-    oneLiner: "Architecting end-to-end drone infrastructure.",
+    oneLiner: "Architecting end-to-end hardware infrastructure.",
     detail:
-      "Architecting end-to-end drone infrastructure and foundational hardware systems as the founding hardware hire.",
-    stack: ["Drones", "Hardware Architecture", "Systems Bring-up"],
+      "Architecting end-to-end hardware infrastructure and foundational systems as the founding hardware hire.",
+    stack: ["Hardware Architecture", "Systems Bring-up"],
   },
   {
     id: "hydralite",
     company: "Hydralite PVT Ltd",
     role: "Electronics MedTech Project Intern",
     period: "Dec 2025 – Jun 2026",
-    oneLiner: "Hardware for medical applications with real-time control.",
+    oneLiner: "Hardware solutions for medical applications.",
     detail:
-      "Engineered advanced hardware solutions for medical applications, integrating sensors and real-time control.",
-    stack: ["Embedded C", "PCB Design", "Sensors", "MedTech"],
+      "Engineered advanced hardware solutions for medical applications.",
+    stack: ["Embedded", "PCB Design", "Sensors", "MedTech"],
   },
   {
     id: "acceluss",
@@ -216,12 +217,12 @@ export const projects: Project[] = [
   },
   {
     id: "astroview",
-    title: "Aerogaurd & AstroView",
+    title: "Aerogaurd",
     group: "Software Systems",
-    oneLiner: "Tactical space intelligence and climate telemetry systems.",
+    oneLiner: "Tactical space intelligence and climate telemetry system.",
     detail:
-      "Transforms raw orbital telemetry and NASA API data (APOD, DONKI) into actionable insights for disaster management, precision agriculture, and celestial tracking.",
-    tags: ["NASA APIs", "Telemetry", "Data Visualisation"],
+      "Transforms raw orbital telemetry into actionable insights for disaster management, precision agriculture, and public education.",
+    tags: ["Telemetry", "Data Visualisation", "Python"],
     image: astroviewImg,
   },
   {
@@ -237,22 +238,12 @@ export const projects: Project[] = [
   {
     id: "kinematic-hmi",
     title: "Precision Kinematic HMI",
-    group: "Software Systems",
+    group: "Hardware & Embedded",
     oneLiner: "Real-time human-machine interface for robotic tracking.",
     detail:
-      "Engineered strictly with Python and MediaPipe for low-latency index-finger tracking, entirely bypassing web-based alternatives for direct ROS2 robotic arm integration.",
-    tags: ["MediaPipe", "ROS2", "Python", "Teleoperation"],
+      "Engineered strictly with Python and MediaPipe for low-latency index-finger tracking, entirely bypassing web-based alternatives for direct robotic arm integration.",
+    tags: ["MediaPipe", "Python", "Teleoperation"],
     image: hmiImg,
-  },
-  {
-    id: "litewing",
-    title: "LiteWing ESP32 Autonomous Drone",
-    group: "Hardware & Embedded",
-    oneLiner: "Custom-built UAV with bespoke firmware.",
-    detail:
-      "Features a custom KiCad PCB layout. Programmed using highly optimized, custom flight control firmware crafted entirely from scratch—strictly avoiding pre-existing distributions—for high-precision autonomous flight.",
-    tags: ["ESP32", "KiCAD", "Flight Firmware", "Control Theory"],
-    image: litewingImg,
   },
   {
     id: "aeroponics",
@@ -260,8 +251,8 @@ export const projects: Project[] = [
     group: "Hardware & Embedded",
     oneLiner: "Fully automated, AI-monitored botanical growth tower.",
     detail:
-      "Closed-loop system that autonomously grows, maintains, and harvests plants, utilizing embedded CV for real-time health monitoring.",
-    tags: ["Embedded CV", "Automation", "Agritech"],
+      "Closed-loop system that autonomously grows, maintains, and harvests plants, utilizing AI for real-time health monitoring.",
+    tags: ["AI", "Automation", "Agritech"],
     image: agrivisionImg,
   },
   {
@@ -270,8 +261,8 @@ export const projects: Project[] = [
     group: "Hardware & Embedded",
     oneLiner: "EEG-based student mental health and focus tracking.",
     detail:
-      "Hardware headset monitoring cognitive focus via EEG, accompanied by a study support app featuring AI-driven audio transcription.",
-    tags: ["EEG", "Signal Processing", "Voice AI"],
+      "Hardware headset monitoring cognitive focus via EEG, accompanied by a study support app.",
+    tags: ["EEG", "Signal Processing", "Embedded"],
     image: neuroImg,
   },
   {
@@ -290,8 +281,57 @@ export const projects: Project[] = [
     group: "Hardware & Embedded",
     oneLiner: "Custom rovers for soccer, racing, and sumo.",
     detail:
-      "Engineered diverse rover architectures. Includes highly optimized line-followers utilizing forward-only correction algorithms (excluding reverse movement) for maximum track efficiency.",
+      "Engineered diverse rover architectures. Includes a highly optimized line-follower utilizing strict forward-only correction algorithms (excluding reverse movement entirely) for maximum track efficiency.",
     tags: ["Control Algorithms", "Mechatronics", "Competition"],
+    image: kinematicsImg,
+  },
+];
+
+export type Initiative = {
+  id: string;
+  title: string;
+  oneLiner: string;
+  detail: string;
+  tags: string[];
+  image: string;
+};
+
+export const initiatives: Initiative[] = [
+  {
+    id: "litewing-workshop",
+    title: "LiteWing ESP32 Drone Workshop",
+    oneLiner:
+      "Led hands-on workshops instructing students on building and custom-programming drones from scratch.",
+    detail:
+      "Guided students through the complete hardware assembly and programmed the flight controllers entirely from scratch, avoiding pre-existing firmware to ensure deep foundational understanding.",
+    tags: ["ESP32", "Flight Control", "Teaching"],
+    image: litewingImg,
+  },
+  {
+    id: "microcontrollers",
+    title: "Microcontrollers",
+    oneLiner: "Workshops on microcontroller programming and integration.",
+    detail:
+      "Conducted extensive in-college and external workshops on microcontroller programming and integration.",
+    tags: ["Microcontrollers", "Arduino IDE", "Teaching"],
+    image: mcuImg,
+  },
+  {
+    id: "computer-vision",
+    title: "Computer Vision",
+    oneLiner: "Fundamental and advanced computer vision techniques.",
+    detail:
+      "Taught fundamental and advanced CV techniques utilizing Python, OpenCV, and MediaPipe.",
+    tags: ["Python", "OpenCV", "MediaPipe"],
+    image: hmiImg,
+  },
+  {
+    id: "robotic-arms",
+    title: "Robotic Arms",
+    oneLiner: "Kinematics, assembly and control of robotic manipulators.",
+    detail:
+      "Instructed on kinematics, assembly, and control software for robotic manipulators.",
+    tags: ["Kinematics", "Manipulators", "Teaching"],
     image: kinematicsImg,
   },
 ];
@@ -314,21 +354,30 @@ export const papers = [
 ] as const;
 
 export const persona = {
-  technicalStrengths: [
-    { label: "PCB Designing (KiCad / Altium)", score: 92 },
-    { label: "Sensor Fusion & Real-time Control", score: 88 },
-    { label: "3D Modelling (Fusion360, Blender)", score: 84 },
-    { label: "Full-stack Hardware (ESP32, MCUs)", score: 90 },
+  technicalCore: [
+    "C Programming",
+    "Python",
+    "PCB Designing",
+    "3D Modelling",
+    "Sensor Fusion & Real-Time Control",
+  ],
+  tools: [
+    "KiCad",
+    "Blender",
+    "Inventor",
+    "Fusion360",
+    "Arduino IDE",
+    "OpenCV",
+    "MediaPipe",
   ],
   softStrengths: [
     "Highly adaptive",
     "Patient problem-solver",
     "Technically eager to learn",
-    "Proven team leadership",
   ],
   weaknesses: [
     "Extreme perfectionist.",
-    "Highly sensitive to environmental dynamics — momentum can dip if the working environment lacks inspiration or technical rigor.",
+    "Can experience dips in momentum if the working environment lacks inspiration or technical rigor.",
   ],
 } as const;
 
@@ -347,16 +396,6 @@ export const awards = [
     place: "2nd Place",
     title: "HackAiThon 2026",
     detail: "Intracollege AI hackathon.",
-  },
-  {
-    place: "Finalist",
-    title: "Invictus Hackathon",
-    detail: "AstroView space & climate engine.",
-  },
-  {
-    place: "Top 50",
-    title: "KJ Somaiya Hackathon",
-    detail: "National finalist.",
   },
 ] as const;
 
@@ -380,6 +419,7 @@ export const navItems = [
   { to: "/experience", label: "Experience" },
   { to: "/projects", label: "Projects" },
   { to: "/research", label: "Research" },
+  { to: "/initiatives", label: "Initiatives" },
   { to: "/persona", label: "Persona" },
   { to: "/contact", label: "Contact" },
 ] as const;
