@@ -10,12 +10,12 @@ export const Route = createFileRoute("/projects")({
       {
         name: "description",
         content:
-          "Software and hardware systems by Ankit Jha: Forge local AI agent, CodeChat, AstroView, Ecogaurd, LiteWing drone, aeroponics tower, NeuroMentor and more.",
+          "Software and hardware systems by Ankit Jha: Forge local AI agent, CodeChat, Aerogaurd, Ecogaurd, aeroponics tower, NeuroMentor and more.",
       },
       { property: "og:title", content: "Projects — Ankit Jha" },
       {
         property: "og:description",
-        content: "Ten software and hardware systems built end to end.",
+        content: "Software and hardware systems built end to end.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
