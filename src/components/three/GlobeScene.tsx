@@ -1,8 +1,9 @@
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useLoader } from "@react-three/fiber";
 import { OrbitControls, Sparkles } from "@react-three/drei";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useTheme } from "@/hooks/useTheme";
+import earthMap from "@/assets/earth-map.jpg";
 
 // Navi Mumbai: 19.03 N, 73.02 E
 function latLonToVec3(lat: number, lon: number, r: number) {
@@ -19,6 +20,7 @@ function Globe({ isLight }: { isLight: boolean }) {
   const group = useRef<THREE.Group>(null);
   const marker = useMemo(() => latLonToVec3(19.03, 73.02, 1.62), []);
   const pulse = useRef<THREE.Mesh>(null);
+  const texture = useLoader(THREE.TextureLoader, earthMap);
 
   useFrame((state, delta) => {
     if (group.current) group.current.rotation.y += delta * 0.14;
@@ -37,7 +39,17 @@ function Globe({ isLight }: { isLight: boolean }) {
           color={isLight ? "#2563EB" : "#1D4ED8"}
           wireframe
           transparent
-          opacity={isLight ? 0.4 : 0.28}
+          opacity={isLight ? 0.22 : 0.16}
+        />
+      </mesh>
+      <mesh>
+        <sphereGeometry args={[1.595, 64, 64]} />
+        <meshBasicMaterial
+          map={texture}
+          transparent
+          opacity={isLight ? 0.9 : 0.95}
+          blending={isLight ? THREE.NormalBlending : THREE.AdditiveBlending}
+          color={isLight ? "#1D4ED8" : "#8FC3FF"}
         />
       </mesh>
       <mesh>

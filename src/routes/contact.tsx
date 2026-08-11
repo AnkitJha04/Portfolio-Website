@@ -17,6 +17,7 @@ import { ClientOnly } from "@/components/ClientOnly";
 import { PageShell } from "@/components/PageShell";
 import { coverLetter, profile } from "@/data/portfolio";
 import { supabase } from "@/integrations/supabase/client";
+import portrait from "@/assets/ankit.jpg.asset.json";
 
 const GlobeScene = lazy(() => import("@/components/three/GlobeScene"));
 
@@ -117,9 +118,22 @@ function Contact() {
             </ClientOnly>
           </div>
           <div className="border-t border-border p-7">
-            <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.25em] text-primary uppercase">
-              <FiMapPin className="h-4 w-4" /> {profile.contact.location}
-            </p>
+            <div className="flex items-center gap-4">
+              <img
+                src={portrait.url}
+                alt="Portrait of Ankit Jha"
+                width={900}
+                height={1200}
+                loading="lazy"
+                className="h-16 w-16 shrink-0 rounded-full border border-border object-cover object-top"
+              />
+              <div className="min-w-0">
+                <p className="font-display text-lg font-semibold">{profile.name}</p>
+                <p className="mt-1 flex items-center gap-2 font-mono text-[10px] tracking-[0.25em] text-primary uppercase">
+                  <FiMapPin className="h-3.5 w-3.5" /> {profile.contact.location}
+                </p>
+              </div>
+            </div>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               {channels.map((c) => (
                 <a
