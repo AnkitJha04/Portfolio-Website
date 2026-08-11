@@ -39,7 +39,7 @@ function Experience() {
     <PageShell
       eyebrow="Deployment Log / 03"
       title="Experience"
-      intro="Select a role to expand the full brief. Each card morphs into a detailed panel."
+      intro="Select a role to expand the full brief."
     >
       <ExpandableCardGrid items={items} className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" />
 

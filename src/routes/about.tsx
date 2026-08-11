@@ -4,6 +4,7 @@ import { PageShell } from "@/components/PageShell";
 import { profile, skillMatrix, stats } from "@/data/portfolio";
 import labImg from "@/assets/lab.jpg";
 import workbenchImg from "@/assets/workbench.jpg";
+import portrait from "@/assets/ankit.jpg.asset.json";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -33,22 +34,30 @@ function About() {
       title="About"
       intro="Bridging software intelligence with mechanical capability — from custom PCBs to large-scale AI models."
     >
-      <div className="glass overflow-hidden rounded-2xl">
-        <img
-          src={labImg}
-          alt="Futuristic robotics research lab with a robotic arm and holographic schematics"
-          width={1200}
-          height={800}
-          loading="lazy"
-          className="h-60 w-full object-cover sm:h-96"
-        />
-        <div className="border-t border-border p-7 sm:p-9">
-          <p className="text-base leading-relaxed text-foreground/90 sm:text-lg">
-            {profile.bio}
-          </p>
-          <p className="mt-5 font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
-            Environment render — illustrative concept art
-          </p>
+      <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
+        <div className="glass overflow-hidden rounded-2xl">
+          <img
+            src={portrait.url}
+            alt="Portrait of Ankit Jha on the VESIT campus"
+            width={900}
+            height={1200}
+            className="h-72 w-full object-cover object-top sm:h-[26rem] lg:h-full"
+          />
+        </div>
+        <div className="glass overflow-hidden rounded-2xl">
+          <img
+            src={labImg}
+            alt="Futuristic robotics research lab with a robotic arm and holographic schematics"
+            width={1200}
+            height={800}
+            loading="lazy"
+            className="h-44 w-full object-cover sm:h-56"
+          />
+          <div className="border-t border-border p-6 sm:p-8">
+            <p className="text-base leading-relaxed text-foreground/90 sm:text-lg">
+              {profile.bio}
+            </p>
+          </div>
         </div>
       </div>
 
@@ -103,7 +112,7 @@ function About() {
             className="h-56 w-full object-cover sm:h-72"
           />
           <p className="border-t border-border px-6 py-4 font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
-            Bench setup — hardware bring-up, firmware debugging and PCB validation
+            Where the coffee goes cold and the solder stays hot
           </p>
         </div>
         <div className="glass flex flex-col justify-between rounded-2xl p-7">
