@@ -180,7 +180,7 @@ export const experience: ExperienceEntry[] = [
     oneLiner: "Custom autonomous and AI solutions for global clients.",
     detail:
       "Actively delivering custom autonomous and AI solutions for global clients, from research and prototyping through to hand-off.",
-    stack: ["AI", "Computer Vision", "Embedded", "Consulting"],
+    stack: ["AI", "Computer Vision", "Embedded"],
   },
 ];
 
