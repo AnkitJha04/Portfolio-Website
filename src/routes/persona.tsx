@@ -26,7 +26,7 @@ export const Route = createFileRoute("/persona")({
 function Persona() {
   return (
     <PageShell
-      eyebrow="Persona / 06"
+      eyebrow="Persona / 07"
       title="More About Me"
       intro="A candid engineering profile — where I am strong, where I am still working on myself, and what I have won along the way."
     >

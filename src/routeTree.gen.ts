@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EducationRouteImport } from './routes/education'
 import { Route as ExperienceRouteImport } from './routes/experience'
+import { Route as InitiativesRouteImport } from './routes/initiatives'
 import { Route as PersonaRouteImport } from './routes/persona'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ResearchRouteImport } from './routes/research'
@@ -43,6 +44,11 @@ const ExperienceRoute = ExperienceRouteImport.update({
   path: '/experience',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InitiativesRoute = InitiativesRouteImport.update({
+  id: '/initiatives',
+  path: '/initiatives',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PersonaRoute = PersonaRouteImport.update({
   id: '/persona',
   path: '/persona',
@@ -65,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
   '/experience': typeof ExperienceRoute
+  '/initiatives': typeof InitiativesRoute
   '/persona': typeof PersonaRoute
   '/projects': typeof ProjectsRoute
   '/research': typeof ResearchRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
   '/experience': typeof ExperienceRoute
+  '/initiatives': typeof InitiativesRoute
   '/persona': typeof PersonaRoute
   '/projects': typeof ProjectsRoute
   '/research': typeof ResearchRoute
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
   '/experience': typeof ExperienceRoute
+  '/initiatives': typeof InitiativesRoute
   '/persona': typeof PersonaRoute
   '/projects': typeof ProjectsRoute
   '/research': typeof ResearchRoute
@@ -98,6 +107,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/education'
     | '/experience'
+    | '/initiatives'
     | '/persona'
     | '/projects'
     | '/research'
@@ -108,6 +118,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/education'
     | '/experience'
+    | '/initiatives'
     | '/persona'
     | '/projects'
     | '/research'
@@ -118,6 +129,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/education'
     | '/experience'
+    | '/initiatives'
     | '/persona'
     | '/projects'
     | '/research'
@@ -129,6 +141,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   EducationRoute: typeof EducationRoute
   ExperienceRoute: typeof ExperienceRoute
+  InitiativesRoute: typeof InitiativesRoute
   PersonaRoute: typeof PersonaRoute
   ProjectsRoute: typeof ProjectsRoute
   ResearchRoute: typeof ResearchRoute
@@ -171,6 +184,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExperienceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/initiatives': {
+      id: '/initiatives'
+      path: '/initiatives'
+      fullPath: '/initiatives'
+      preLoaderRoute: typeof InitiativesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/persona': {
       id: '/persona'
       path: '/persona'
@@ -201,6 +221,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   EducationRoute: EducationRoute,
   ExperienceRoute: ExperienceRoute,
+  InitiativesRoute: InitiativesRoute,
   PersonaRoute: PersonaRoute,
   ProjectsRoute: ProjectsRoute,
   ResearchRoute: ResearchRoute,
