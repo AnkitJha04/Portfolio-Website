@@ -160,7 +160,7 @@ export const experience: ExperienceEntry[] = [
     period: "Aug 2025 – Jan 2026",
     oneLiner: "Robotic arm control via vision, telemetry and kinematics.",
     detail:
-      "Developed precise robotic arm control software utilizing single-camera computer vision, gyroscope telemetry, and intricate kinematics.",
+      "Developed precise robotic arm control software utilizing single-camera computer vision, api calling, telemetry, and intricate kinematics.",
     stack: ["Computer Vision", "Kinematics", "Telemetry", "Robotics"],
   },
   {
