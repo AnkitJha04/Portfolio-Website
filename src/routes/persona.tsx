@@ -31,28 +31,39 @@ function Persona() {
       intro="A candid engineering profile — where I am strong, where I am still working on myself, and what I have won along the way."
     >
       <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
-        <section className="glass rounded-2xl p-7 sm:p-9">
-          <h2 className="font-mono text-[11px] tracking-[0.35em] text-muted-foreground uppercase">
-            Technical Strengths
-          </h2>
-          <div className="neon-rule mt-4" />
-          <ul className="mt-7 space-y-6">
-            {persona.technicalStrengths.map((s) => (
-              <li key={s.label}>
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-sm font-medium">{s.label}</span>
-                  <span className="font-mono text-[11px] text-primary">{s.score}</span>
-                </div>
-                <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-muted">
-                  <div
-                    className="h-full rounded-full"
-                    style={{ width: `${s.score}%`, background: "var(--gradient-neon)" }}
-                  />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <div className="grid gap-6">
+          <section className="glass rounded-2xl p-7 sm:p-9">
+            <h2 className="font-mono text-[11px] tracking-[0.35em] text-muted-foreground uppercase">
+              Technical Core
+            </h2>
+            <div className="neon-rule mt-4" />
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {persona.technicalCore.map((s) => (
+                <li key={s} className="glass-soft flex items-center gap-3 rounded-lg px-4 py-3">
+                  <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-primary" />
+                  <span className="text-sm font-medium">{s}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="glass rounded-2xl p-7 sm:p-9">
+            <h2 className="font-mono text-[11px] tracking-[0.35em] text-muted-foreground uppercase">
+              Software & Tools
+            </h2>
+            <div className="neon-rule mt-4" />
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {persona.tools.map((t) => (
+                <li
+                  key={t}
+                  className="glass-soft rounded-md px-3 py-2 font-mono text-[11px] text-foreground/85"
+                >
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
 
         <div className="grid gap-6">
           <section className="glass rounded-2xl p-7">
