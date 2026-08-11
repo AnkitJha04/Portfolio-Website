@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { FiArrowUpRight, FiGithub, FiLinkedin } from "react-icons/fi";
 import { ClientOnly } from "@/components/ClientOnly";
 import { profile, stats } from "@/data/portfolio";
+import portrait from "@/assets/ankit.jpg.asset.json";
 
 const HeroScene = lazy(() => import("@/components/three/HeroScene"));
 
@@ -78,11 +79,12 @@ function Index() {
       />
 
       <div className="pointer-events-none relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col justify-between px-5 pt-32 pb-16 sm:px-10 sm:pt-36">
-        <div className="animate-rise max-w-4xl">
+        <div className="animate-rise flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-3xl">
           <p className="font-mono text-[11px] tracking-[0.45em] text-muted-foreground uppercase">
             Autonomous Systems / Embedded AI / Kinematics
           </p>
-          <h1 className="mt-5 text-6xl leading-[0.86] font-bold sm:text-8xl lg:text-[9.5rem]">
+          <h1 className="mt-5 text-6xl leading-[0.86] font-bold sm:text-8xl lg:text-[8rem]">
             <span className="block">{profile.firstName}</span>
             <span className="neon-text block">{profile.lastName}</span>
           </h1>
@@ -125,6 +127,19 @@ function Index() {
             >
               <FiLinkedin className="h-4 w-4" />
             </a>
+          </div>
+          </div>
+          <div className="glass pointer-events-auto w-56 shrink-0 overflow-hidden rounded-2xl sm:w-64">
+            <img
+              src={portrait.url}
+              alt="Portrait of Ankit Jha"
+              width={900}
+              height={1200}
+              className="h-72 w-full object-cover object-top sm:h-80"
+            />
+            <p className="border-t border-border px-4 py-3 font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
+              Navi Mumbai, India
+            </p>
           </div>
         </div>
 
