@@ -45,7 +45,7 @@ function Globe({ isLight }: { isLight: boolean }) {
   });
 
   return (
-    <group ref={group} rotation={[0, -2.05, 0]}>
+    <group ref={group} rotation={[0, -3.38, 0]}>
       <mesh>
         <sphereGeometry args={[1.6, 48, 48]} />
         <meshBasicMaterial
