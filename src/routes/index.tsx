@@ -129,15 +129,25 @@ function Index() {
             </a>
           </div>
           </div>
-          <div className="glass pointer-events-auto w-56 shrink-0 overflow-hidden rounded-2xl sm:w-64">
-            <img
-              src={portrait.url}
-              alt="Portrait of Ankit Jha"
-              width={900}
-              height={1200}
-              className="h-72 w-full object-cover object-top sm:h-80"
-            />
-            <p className="border-t border-border px-4 py-3 font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
+          <div className="glass pointer-events-auto relative w-56 shrink-0 overflow-hidden rounded-2xl sm:w-64">
+            <div className="relative">
+              <img
+                src={portrait.url}
+                alt="Portrait of Ankit Jha"
+                width={900}
+                height={1200}
+                className="h-72 w-full object-cover object-top opacity-85 mix-blend-luminosity saturate-[0.85] sm:h-80"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(to bottom, color-mix(in oklch, var(--primary) 18%, transparent) 0%, transparent 35%, var(--background) 100%)",
+                }}
+              />
+            </div>
+            <p className="-mt-6 border-t border-border px-4 py-3 font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
               Navi Mumbai, India
             </p>
           </div>
