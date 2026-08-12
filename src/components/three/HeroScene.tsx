@@ -164,16 +164,18 @@ export default function HeroScene() {
   return (
     <Canvas
       dpr={[1, 1.8]}
-      camera={{ position: [0.4, 1.6, 8.6], fov: 45 }}
+      camera={{ position: [0.6, 1.2, 9.2], fov: 45 }}
       gl={{ antialias: true, alpha: true }}
     >
       <ambientLight intensity={p.ambient} />
       <pointLight position={[6, 6, 6]} intensity={90} color={p.ring} />
       <pointLight position={[-6, -3, -4]} intensity={70} color={p.ringAlt} />
 
-      <Float speed={1} rotationIntensity={0.08} floatIntensity={0.35}>
-        <RoboticArm p={p} />
-      </Float>
+      <group position={[2.5, -0.2, 0]} scale={0.62}>
+        <Float speed={1} rotationIntensity={0.06} floatIntensity={0.3}>
+          <RoboticArm p={p} />
+        </Float>
+      </group>
 
       <Sparkles
         count={140}
@@ -205,7 +207,7 @@ export default function HeroScene() {
         autoRotateSpeed={0.4}
         minPolarAngle={Math.PI / 3}
         maxPolarAngle={Math.PI / 2}
-        target={[0, 0.5, 0]}
+        target={[1.1, 0.3, 0]}
       />
     </Canvas>
   );
