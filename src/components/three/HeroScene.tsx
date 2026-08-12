@@ -171,7 +171,7 @@ export default function HeroScene() {
       <pointLight position={[6, 6, 6]} intensity={90} color={p.ring} />
       <pointLight position={[-6, -3, -4]} intensity={70} color={p.ringAlt} />
 
-      <group position={[2.5, -0.2, 0]} scale={0.62}>
+      <group position={[2.3, 1.05, 0]} scale={0.48}>
         <Float speed={1} rotationIntensity={0.06} floatIntensity={0.3}>
           <RoboticArm p={p} />
         </Float>
