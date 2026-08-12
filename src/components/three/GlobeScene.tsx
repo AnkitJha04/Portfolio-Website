@@ -11,8 +11,8 @@ const TEX_W = 1920;
 const TEX_H = 960;
 const PX_PER_LON = 5.44; // measured from the texture
 const PX_PER_LAT = 5.9;
-const X_AT_LON0 = 923;
-const Y_AT_LAT0 = 563;
+const X_AT_LON0 = 862;
+const Y_AT_LAT0 = 581;
 
 function geoToVec3(latDeg: number, lonDeg: number, r: number) {
   const u = (X_AT_LON0 + lonDeg * PX_PER_LON) / TEX_W;
