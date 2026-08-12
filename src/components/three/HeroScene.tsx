@@ -1,6 +1,6 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Grid, OrbitControls, Sparkles, Torus } from "@react-three/drei";
-import { useMemo, useRef } from "react";
+import { useRef } from "react";
 import * as THREE from "three";
 import { useTheme } from "@/hooks/useTheme";
 
@@ -171,8 +171,8 @@ export default function HeroScene() {
       <pointLight position={[6, 6, 6]} intensity={90} color={p.ring} />
       <pointLight position={[-6, -3, -4]} intensity={70} color={p.ringAlt} />
 
-      <Float speed={1.2} rotationIntensity={0.35} floatIntensity={0.9}>
-        <RoboticCore p={p} />
+      <Float speed={1} rotationIntensity={0.08} floatIntensity={0.35}>
+        <RoboticArm p={p} />
       </Float>
 
       <Sparkles
