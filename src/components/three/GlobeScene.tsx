@@ -11,8 +11,8 @@ const TEX_W = 1920;
 const TEX_H = 960;
 const PX_PER_LON = 4.83;
 const PX_PER_LAT = 4.49;
-const X_AT_LON0 = 921;
-const Y_AT_LAT0 = 619;
+const X_AT_LON0 = 945;
+const Y_AT_LAT0 = 525;
 
 function geoToVec3(latDeg: number, lonDeg: number, r: number) {
   const u = (X_AT_LON0 + lonDeg * PX_PER_LON) / TEX_W;
