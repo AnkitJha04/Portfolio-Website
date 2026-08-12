@@ -5,8 +5,20 @@ import * as THREE from "three";
 import { useTheme } from "@/hooks/useTheme";
 import earthMap from "@/assets/earth-map.jpg";
 
-// Navi Mumbai: 19.03 N, 73.02 E
-function latLonToVec3(lat: number, lon: number, r: number) {
+// The dotted map texture is not a perfect equirectangular projection, so real
+// coordinates are first converted to texture pixels, then to sphere UV space.
+const TEX_W = 1920;
+const TEX_H = 960;
+const PX_PER_LON = 4.83;
+const PX_PER_LAT = 4.49;
+const X_AT_LON0 = 945;
+const Y_AT_LAT0 = 525;
+
+function geoToVec3(latDeg: number, lonDeg: number, r: number) {
+  const u = (X_AT_LON0 + lonDeg * PX_PER_LON) / TEX_W;
+  const v = (Y_AT_LAT0 - latDeg * PX_PER_LAT) / TEX_H;
+  const lat = 90 - v * 180;
+  const lon = (u - 0.5) * 360;
   const phi = (90 - lat) * (Math.PI / 180);
   const theta = (lon + 180) * (Math.PI / 180);
   return new THREE.Vector3(
@@ -18,7 +30,8 @@ function latLonToVec3(lat: number, lon: number, r: number) {
 
 function Globe({ isLight }: { isLight: boolean }) {
   const group = useRef<THREE.Group>(null);
-  const marker = useMemo(() => latLonToVec3(19.03, 73.02, 1.62), []);
+  // Navi Mumbai: 19.03 N, 73.02 E
+  const marker = useMemo(() => geoToVec3(19.03, 73.02, 1.62), []);
   const pulse = useRef<THREE.Mesh>(null);
   const texture = useLoader(THREE.TextureLoader, earthMap);
 
@@ -32,7 +45,7 @@ function Globe({ isLight }: { isLight: boolean }) {
   });
 
   return (
-    <group ref={group} rotation={[0.25, -1.2, 0.1]}>
+    <group ref={group} rotation={[0.2, -2.597, 0]}>
       <mesh>
         <sphereGeometry args={[1.6, 48, 48]} />
         <meshBasicMaterial
@@ -64,7 +77,7 @@ function Globe({ isLight }: { isLight: boolean }) {
       </mesh>
       <group position={marker}>
         <mesh>
-          <sphereGeometry args={[0.055, 16, 16]} />
+          <sphereGeometry args={[0.06, 16, 16]} />
           <meshBasicMaterial color={isLight ? "#6D28D9" : "#7C3AED"} />
         </mesh>
         <mesh ref={pulse}>
