@@ -36,7 +36,7 @@ function Globe({ isLight }: { isLight: boolean }) {
   const texture = useLoader(THREE.TextureLoader, earthMap);
 
   useFrame((state, delta) => {
-    if (group.current) group.current.rotation.y += delta * 0;
+    if (group.current) group.current.rotation.y += delta * 0.14;
     if (pulse.current) {
       const s = 1 + (Math.sin(state.clock.elapsedTime * 2) + 1) * 0.5;
       pulse.current.scale.setScalar(s);
@@ -77,7 +77,7 @@ function Globe({ isLight }: { isLight: boolean }) {
       </mesh>
       <group position={marker}>
         <mesh>
-          <sphereGeometry args={[0.16, 16, 16]} />
+          <sphereGeometry args={[0.06, 16, 16]} />
           <meshBasicMaterial color={isLight ? "#6D28D9" : "#7C3AED"} />
         </mesh>
         <mesh ref={pulse}>
