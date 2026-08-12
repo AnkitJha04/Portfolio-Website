@@ -77,7 +77,7 @@ function Globe({ isLight }: { isLight: boolean }) {
       </mesh>
       <group position={marker}>
         <mesh>
-          <sphereGeometry args={[0.055, 16, 16]} />
+          <sphereGeometry args={[0.16, 16, 16]} />
           <meshBasicMaterial color={isLight ? "#6D28D9" : "#7C3AED"} />
         </mesh>
         <mesh ref={pulse}>
