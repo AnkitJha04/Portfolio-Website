@@ -50,85 +50,110 @@ const LIGHT: Palette = {
 };
 
 /**
- * Generative robotic core: a procedurally built articulated joint assembly.
- * Swap for a GLTF asset via drei's useGLTF when a premium model is licensed.
+ * Procedural 6-axis robotic arm built from primitives, animated with a slow
+ * pick-and-place style joint cycle. Colours are driven by the active theme.
  */
-function RoboticCore({ p }: { p: Palette }) {
-  const group = useRef<THREE.Group>(null);
-  const inner = useRef<THREE.Group>(null);
+function Metal({ p, tone = "body" }: { p: Palette; tone?: "body" | "joint" | "accent" }) {
+  const color = tone === "body" ? p.strut : tone === "joint" ? p.core : p.accent;
+  return (
+    <meshStandardMaterial
+      color={color}
+      emissive={tone === "body" ? p.core : color}
+      emissiveIntensity={(tone === "body" ? 0.18 : 0.85) * p.emissive}
+      metalness={0.95}
+      roughness={tone === "body" ? 0.32 : 0.18}
+    />
+  );
+}
 
-  useFrame((state, delta) => {
-    if (group.current) group.current.rotation.y += delta * 0.25;
-    if (inner.current) {
-      inner.current.rotation.x += delta * 0.4;
-      inner.current.rotation.z -= delta * 0.2;
-      const t = state.clock.elapsedTime;
-      inner.current.scale.setScalar(1 + Math.sin(t * 1.4) * 0.04);
-    }
+function RoboticArm({ p }: { p: Palette }) {
+  const base = useRef<THREE.Group>(null);
+  const shoulder = useRef<THREE.Group>(null);
+  const elbow = useRef<THREE.Group>(null);
+  const wrist = useRef<THREE.Group>(null);
+  const jawL = useRef<THREE.Mesh>(null);
+  const jawR = useRef<THREE.Mesh>(null);
+
+  useFrame((state) => {
+    const t = state.clock.elapsedTime;
+    if (base.current) base.current.rotation.y = Math.sin(t * 0.32) * 0.75;
+    if (shoulder.current) shoulder.current.rotation.z = -0.5 + Math.sin(t * 0.45) * 0.28;
+    if (elbow.current) elbow.current.rotation.z = 1.05 + Math.sin(t * 0.45 + 1.1) * 0.42;
+    if (wrist.current) wrist.current.rotation.z = Math.sin(t * 0.6 + 0.4) * 0.35;
+    const grip = 0.11 + (Math.sin(t * 0.9) + 1) * 0.05;
+    if (jawL.current) jawL.current.position.z = grip;
+    if (jawR.current) jawR.current.position.z = -grip;
   });
 
-  const arms = useMemo(() => [0, 1, 2, 3, 4, 5], []);
-
   return (
-    <group ref={group}>
-      <group ref={inner}>
-        <mesh>
-          <icosahedronGeometry args={[1.05, 1]} />
-          <meshStandardMaterial
-            color={p.core}
-            emissive={p.core}
-            emissiveIntensity={1.4 * p.emissive}
-            roughness={0.15}
-            metalness={0.9}
-            wireframe
-          />
-        </mesh>
-        <mesh>
-          <icosahedronGeometry args={[0.62, 0]} />
-          <meshStandardMaterial
-            color={p.accent}
-            emissive={p.accent}
-            emissiveIntensity={2 * p.emissive}
-            roughness={0.05}
-            metalness={1}
-          />
-        </mesh>
-      </group>
-
-      {arms.map((i) => {
-        const angle = (i / arms.length) * Math.PI * 2;
-        return (
-          <group key={i} rotation={[0, angle, 0]}>
-            <mesh position={[1.85, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
-              <cylinderGeometry args={[0.045, 0.045, 1.3, 12]} />
-              <meshStandardMaterial
-                color={p.strut}
-                emissive={p.core}
-                emissiveIntensity={0.7 * p.emissive}
-                metalness={1}
-                roughness={0.25}
-              />
-            </mesh>
-            <mesh position={[2.55, 0, 0]}>
-              <boxGeometry args={[0.28, 0.28, 0.28]} />
-              <meshStandardMaterial
-                color={p.accent}
-                emissive={p.accent}
-                emissiveIntensity={1.3 * p.emissive}
-                metalness={0.95}
-                roughness={0.2}
-              />
-            </mesh>
-          </group>
-        );
-      })}
-
-      <Torus args={[2.9, 0.012, 8, 128]} rotation={[Math.PI / 2.1, 0, 0]}>
+    <group position={[0, -1.7, 0]} scale={1.05}>
+      {/* plinth */}
+      <mesh position={[0, 0.08, 0]} castShadow>
+        <cylinderGeometry args={[0.95, 1.15, 0.16, 48]} />
+        <Metal p={p} />
+      </mesh>
+      <Torus args={[0.98, 0.012, 8, 96]} position={[0, 0.18, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <meshBasicMaterial color={p.ring} transparent opacity={p.ringOpacity} />
       </Torus>
-      <Torus args={[3.4, 0.01, 8, 128]} rotation={[Math.PI / 1.7, 0.5, 0]}>
-        <meshBasicMaterial color={p.ringAlt} transparent opacity={p.ringOpacity * 0.75} />
-      </Torus>
+
+      <group ref={base}>
+        {/* turret */}
+        <mesh position={[0, 0.42, 0]}>
+          <cylinderGeometry args={[0.5, 0.62, 0.5, 32]} />
+          <Metal p={p} />
+        </mesh>
+        <mesh position={[0, 0.72, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.24, 0.24, 0.62, 24]} />
+          <Metal p={p} tone="joint" />
+        </mesh>
+
+        <group ref={shoulder} position={[0, 0.72, 0]}>
+          {/* upper arm */}
+          <mesh position={[0, 0.95, 0]}>
+            <boxGeometry args={[0.34, 1.9, 0.46]} />
+            <Metal p={p} />
+          </mesh>
+          <mesh position={[0, 0.95, 0.26]}>
+            <boxGeometry args={[0.06, 1.5, 0.02]} />
+            <meshBasicMaterial color={p.ring} transparent opacity={0.85} />
+          </mesh>
+
+          <group ref={elbow} position={[0, 1.9, 0]}>
+            <mesh rotation={[Math.PI / 2, 0, 0]}>
+              <cylinderGeometry args={[0.2, 0.2, 0.52, 24]} />
+              <Metal p={p} tone="joint" />
+            </mesh>
+            {/* forearm */}
+            <mesh position={[0, 0.75, 0]}>
+              <boxGeometry args={[0.26, 1.5, 0.34]} />
+              <Metal p={p} />
+            </mesh>
+            <mesh position={[0, 0.75, 0.19]}>
+              <boxGeometry args={[0.05, 1.15, 0.02]} />
+              <meshBasicMaterial color={p.ringAlt} transparent opacity={0.85} />
+            </mesh>
+
+            <group ref={wrist} position={[0, 1.5, 0]}>
+              <mesh rotation={[Math.PI / 2, 0, 0]}>
+                <cylinderGeometry args={[0.16, 0.16, 0.4, 20]} />
+                <Metal p={p} tone="joint" />
+              </mesh>
+              <mesh position={[0, 0.26, 0]}>
+                <boxGeometry args={[0.24, 0.3, 0.3]} />
+                <Metal p={p} />
+              </mesh>
+              <mesh ref={jawL} position={[0, 0.52, 0.14]}>
+                <boxGeometry args={[0.1, 0.34, 0.07]} />
+                <Metal p={p} tone="accent" />
+              </mesh>
+              <mesh ref={jawR} position={[0, 0.52, -0.14]}>
+                <boxGeometry args={[0.1, 0.34, 0.07]} />
+                <Metal p={p} tone="accent" />
+              </mesh>
+            </group>
+          </group>
+        </group>
+      </group>
     </group>
   );
 }
