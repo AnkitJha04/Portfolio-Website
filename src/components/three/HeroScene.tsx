@@ -66,94 +66,122 @@ function Metal({ p, tone = "body" }: { p: Palette; tone?: "body" | "joint" | "ac
   );
 }
 
-function RoboticArm({ p }: { p: Palette }) {
-  const base = useRef<THREE.Group>(null);
-  const shoulder = useRef<THREE.Group>(null);
-  const elbow = useRef<THREE.Group>(null);
-  const wrist = useRef<THREE.Group>(null);
-  const jawL = useRef<THREE.Mesh>(null);
-  const jawR = useRef<THREE.Mesh>(null);
+const BOOMS: Array<[number, number]> = [
+  [1, 1],
+  [1, -1],
+  [-1, 1],
+  [-1, -1],
+];
+
+function Rotor({ p, dir }: { p: Palette; dir: number }) {
+  const blades = useRef<THREE.Group>(null);
+  useFrame((_, delta) => {
+    if (blades.current) blades.current.rotation.y += delta * 14 * dir;
+  });
+  return (
+    <group>
+      {/* motor can */}
+      <mesh position={[0, 0.1, 0]}>
+        <cylinderGeometry args={[0.16, 0.18, 0.2, 20]} />
+        <Metal p={p} tone="joint" />
+      </mesh>
+      {/* prop guard */}
+      <Torus args={[0.62, 0.018, 8, 64]} position={[0, 0.26, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <meshBasicMaterial color={p.ring} transparent opacity={p.ringOpacity} />
+      </Torus>
+      <group ref={blades} position={[0, 0.24, 0]}>
+        {[0, 1, 2].map((i) => (
+          <mesh key={i} rotation={[0, (i * Math.PI * 2) / 3, 0]} position={[0, 0, 0]}>
+            <boxGeometry args={[1.05, 0.015, 0.12]} />
+            <meshStandardMaterial
+              color={p.strut}
+              emissive={p.ring}
+              emissiveIntensity={0.5 * p.emissive}
+              transparent
+              opacity={0.55}
+              metalness={0.8}
+              roughness={0.3}
+            />
+          </mesh>
+        ))}
+      </group>
+    </group>
+  );
+}
+
+function Drone({ p }: { p: Palette }) {
+  const body = useRef<THREE.Group>(null);
+  const beacon = useRef<THREE.Mesh>(null);
 
   useFrame((state) => {
     const t = state.clock.elapsedTime;
-    if (base.current) base.current.rotation.y = Math.sin(t * 0.32) * 0.75;
-    if (shoulder.current) shoulder.current.rotation.z = -0.5 + Math.sin(t * 0.45) * 0.28;
-    if (elbow.current) elbow.current.rotation.z = 1.05 + Math.sin(t * 0.45 + 1.1) * 0.42;
-    if (wrist.current) wrist.current.rotation.z = Math.sin(t * 0.6 + 0.4) * 0.35;
-    const grip = 0.11 + (Math.sin(t * 0.9) + 1) * 0.05;
-    if (jawL.current) jawL.current.position.z = grip;
-    if (jawR.current) jawR.current.position.z = -grip;
+    if (body.current) {
+      body.current.position.y = Math.sin(t * 0.9) * 0.09;
+      body.current.rotation.z = Math.sin(t * 0.6) * 0.06;
+      body.current.rotation.x = Math.sin(t * 0.5 + 1) * 0.05;
+    }
+    if (beacon.current) {
+      const m = beacon.current.material as THREE.MeshBasicMaterial;
+      m.opacity = 0.35 + (Math.sin(t * 3) + 1) * 0.3;
+    }
   });
 
   return (
-    <group position={[0, -1.7, 0]} scale={1.05}>
-      {/* plinth */}
-      <mesh position={[0, 0.08, 0]} castShadow>
-        <cylinderGeometry args={[0.95, 1.15, 0.16, 48]} />
+    <group ref={body}>
+      {/* central fuselage */}
+      <mesh>
+        <boxGeometry args={[1.1, 0.26, 0.8]} />
         <Metal p={p} />
       </mesh>
-      <Torus args={[0.98, 0.012, 8, 96]} position={[0, 0.18, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <meshBasicMaterial color={p.ring} transparent opacity={p.ringOpacity} />
-      </Torus>
-
-      <group ref={base}>
-        {/* turret */}
-        <mesh position={[0, 0.42, 0]}>
-          <cylinderGeometry args={[0.5, 0.62, 0.5, 32]} />
-          <Metal p={p} />
-        </mesh>
-        <mesh position={[0, 0.72, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.24, 0.24, 0.62, 24]} />
+      <mesh position={[0, 0.18, 0]}>
+        <boxGeometry args={[0.72, 0.14, 0.56]} />
+        <Metal p={p} tone="joint" />
+      </mesh>
+      {/* status beacon */}
+      <mesh ref={beacon} position={[0, 0.3, 0]}>
+        <sphereGeometry args={[0.09, 16, 16]} />
+        <meshBasicMaterial color={p.ringAlt} transparent opacity={0.6} />
+      </mesh>
+      {/* gimbal camera */}
+      <group position={[0.42, -0.2, 0]}>
+        <mesh>
+          <sphereGeometry args={[0.16, 20, 20]} />
           <Metal p={p} tone="joint" />
         </mesh>
-
-        <group ref={shoulder} position={[0, 0.72, 0]}>
-          {/* upper arm */}
-          <mesh position={[0, 0.95, 0]}>
-            <boxGeometry args={[0.34, 1.9, 0.46]} />
-            <Metal p={p} />
-          </mesh>
-          <mesh position={[0, 0.95, 0.26]}>
-            <boxGeometry args={[0.06, 1.5, 0.02]} />
-            <meshBasicMaterial color={p.ring} transparent opacity={0.85} />
-          </mesh>
-
-          <group ref={elbow} position={[0, 1.9, 0]}>
-            <mesh rotation={[Math.PI / 2, 0, 0]}>
-              <cylinderGeometry args={[0.2, 0.2, 0.52, 24]} />
-              <Metal p={p} tone="joint" />
-            </mesh>
-            {/* forearm */}
-            <mesh position={[0, 0.75, 0]}>
-              <boxGeometry args={[0.26, 1.5, 0.34]} />
+        <mesh position={[0.13, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.07, 0.09, 0.1, 20]} />
+          <meshBasicMaterial color={p.accent} />
+        </mesh>
+      </group>
+      {/* landing skids */}
+      {[-0.32, 0.32].map((z) => (
+        <mesh key={z} position={[0, -0.42, z]}>
+          <boxGeometry args={[1.0, 0.05, 0.05]} />
+          <Metal p={p} tone="body" />
+        </mesh>
+      ))}
+      {[-0.32, 0.32].map((z) => (
+        <mesh key={`leg${z}`} position={[0, -0.28, z]}>
+          <boxGeometry args={[0.06, 0.3, 0.06]} />
+          <Metal p={p} tone="body" />
+        </mesh>
+      ))}
+      {/* booms + rotors */}
+      {BOOMS.map(([sx, sz]) => {
+        const x = sx * 0.9;
+        const z = sz * 0.9;
+        return (
+          <group key={`${sx}${sz}`}>
+            <mesh position={[x / 2, 0.02, z / 2]} rotation={[0, Math.atan2(-z, x), 0]}>
+              <boxGeometry args={[Math.hypot(x, z), 0.1, 0.14]} />
               <Metal p={p} />
             </mesh>
-            <mesh position={[0, 0.75, 0.19]}>
-              <boxGeometry args={[0.05, 1.15, 0.02]} />
-              <meshBasicMaterial color={p.ringAlt} transparent opacity={0.85} />
-            </mesh>
-
-            <group ref={wrist} position={[0, 1.5, 0]}>
-              <mesh rotation={[Math.PI / 2, 0, 0]}>
-                <cylinderGeometry args={[0.16, 0.16, 0.4, 20]} />
-                <Metal p={p} tone="joint" />
-              </mesh>
-              <mesh position={[0, 0.26, 0]}>
-                <boxGeometry args={[0.24, 0.3, 0.3]} />
-                <Metal p={p} />
-              </mesh>
-              <mesh ref={jawL} position={[0, 0.52, 0.14]}>
-                <boxGeometry args={[0.1, 0.34, 0.07]} />
-                <Metal p={p} tone="accent" />
-              </mesh>
-              <mesh ref={jawR} position={[0, 0.52, -0.14]}>
-                <boxGeometry args={[0.1, 0.34, 0.07]} />
-                <Metal p={p} tone="accent" />
-              </mesh>
+            <group position={[x, 0.06, z]}>
+              <Rotor p={p} dir={sx * sz} />
             </group>
           </group>
-        </group>
-      </group>
+        );
+      })}
     </group>
   );
 }
@@ -164,16 +192,16 @@ export default function HeroScene() {
   return (
     <Canvas
       dpr={[1, 1.8]}
-      camera={{ position: [0.6, 1.2, 9.2], fov: 45 }}
+      camera={{ position: [0, 1.6, 6.4], fov: 45 }}
       gl={{ antialias: true, alpha: true }}
     >
       <ambientLight intensity={p.ambient} />
       <pointLight position={[6, 6, 6]} intensity={90} color={p.ring} />
       <pointLight position={[-6, -3, -4]} intensity={70} color={p.ringAlt} />
 
-      <group position={[2.3, 1.05, 0]} scale={0.48}>
-        <Float speed={1} rotationIntensity={0.06} floatIntensity={0.3}>
-          <RoboticArm p={p} />
+      <group position={[0, 0.2, 0]} scale={1.15}>
+        <Float speed={1} rotationIntensity={0.08} floatIntensity={0.35}>
+          <Drone p={p} />
         </Float>
       </group>
 
@@ -187,7 +215,7 @@ export default function HeroScene() {
       />
 
       <Grid
-        position={[0, -2.6, 0]}
+        position={[0, -2.2, 0]}
         args={[40, 40]}
         cellSize={0.6}
         cellThickness={0.6}
@@ -204,10 +232,10 @@ export default function HeroScene() {
         enablePan={false}
         enableZoom={false}
         autoRotate
-        autoRotateSpeed={0.4}
-        minPolarAngle={Math.PI / 3}
+        autoRotateSpeed={0.6}
+        minPolarAngle={Math.PI / 3.4}
         maxPolarAngle={Math.PI / 2}
-        target={[1.1, 0.3, 0]}
+        target={[0, 0.2, 0]}
       />
     </Canvas>
   );
