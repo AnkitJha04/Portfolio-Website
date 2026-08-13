@@ -9,10 +9,10 @@ import earthMap from "@/assets/earth-map.jpg";
 // coordinates are first converted to texture pixels, then to sphere UV space.
 const TEX_W = 1920;
 const TEX_H = 960;
-const PX_PER_LON = 4.83;
-const PX_PER_LAT = 4.49;
-const X_AT_LON0 = 945;
-const Y_AT_LAT0 = 525;
+const PX_PER_LON = 5.07;
+const PX_PER_LAT = 6.4;
+const X_AT_LON0 = 901;
+const Y_AT_LAT0 = 542;
 
 function geoToVec3(latDeg: number, lonDeg: number, r: number) {
   const u = (X_AT_LON0 + lonDeg * PX_PER_LON) / TEX_W;
