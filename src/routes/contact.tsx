@@ -140,7 +140,7 @@ function Contact() {
                   key={c.label}
                   href={c.href}
                   target={c.href.startsWith("http") ? "_blank" : undefined}
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="glass-soft magnetic group flex items-center gap-3 rounded-md px-4 py-3"
                 >
                   <c.icon className="h-4 w-4 text-primary" />
