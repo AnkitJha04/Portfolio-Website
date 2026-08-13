@@ -51,7 +51,7 @@ export function SiteFooter() {
           <a
             href={profile.contact.github}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             aria-label="GitHub"
             className="glass magnetic flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:text-primary"
           >
@@ -60,7 +60,7 @@ export function SiteFooter() {
           <a
             href={profile.contact.linkedin}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             aria-label="LinkedIn"
             className="glass magnetic flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:text-primary"
           >
