@@ -136,7 +136,7 @@ function Index() {
                 alt="Portrait of Ankit Jha"
                 width={900}
                 height={1200}
-                className="h-72 w-full object-cover object-top opacity-100 brightness-115 contrast-[1.05] saturate-[0.95] sm:h-80"
+                className="h-72 w-full object-cover object-top brightness-[1.15] contrast-[1.05] saturate-[0.95] sm:h-80"
               />
               <div
                 aria-hidden
