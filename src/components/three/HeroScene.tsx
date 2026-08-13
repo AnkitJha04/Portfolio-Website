@@ -192,14 +192,14 @@ export default function HeroScene() {
   return (
     <Canvas
       dpr={[1, 1.8]}
-      camera={{ position: [0, 1.6, 6.4], fov: 45 }}
+      camera={{ position: [0, 1.7, 8.2], fov: 45 }}
       gl={{ antialias: true, alpha: true }}
     >
       <ambientLight intensity={p.ambient} />
       <pointLight position={[6, 6, 6]} intensity={90} color={p.ring} />
       <pointLight position={[-6, -3, -4]} intensity={70} color={p.ringAlt} />
 
-      <group position={[0, 0.2, 0]} scale={1.15}>
+      <group position={[0, -0.15, 0]} scale={0.95}>
         <Float speed={1} rotationIntensity={0.08} floatIntensity={0.35}>
           <Drone p={p} />
         </Float>
@@ -235,7 +235,7 @@ export default function HeroScene() {
         autoRotateSpeed={0.6}
         minPolarAngle={Math.PI / 3.4}
         maxPolarAngle={Math.PI / 2}
-        target={[0, 0.2, 0]}
+        target={[0, -0.15, 0]}
       />
     </Canvas>
   );
