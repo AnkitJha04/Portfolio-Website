@@ -136,14 +136,14 @@ function Index() {
                 alt="Portrait of Ankit Jha"
                 width={900}
                 height={1200}
-                className="h-72 w-full object-cover object-top opacity-85 mix-blend-luminosity saturate-[0.85] sm:h-80"
+                className="h-72 w-full object-cover object-top brightness-[1.15] contrast-[1.05] saturate-[0.95] sm:h-80"
               />
               <div
                 aria-hidden
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(to bottom, color-mix(in oklch, var(--primary) 18%, transparent) 0%, transparent 35%, var(--background) 100%)",
+                    "linear-gradient(to bottom, color-mix(in oklch, var(--primary) 10%, transparent) 0%, transparent 40%, color-mix(in oklch, var(--background) 92%, transparent) 100%)",
                 }}
               />
             </div>
