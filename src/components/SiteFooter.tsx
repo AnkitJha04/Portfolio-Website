@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
 import { Logo } from "@/components/Logo";
 import { profile } from "@/data/portfolio";
+import { gmailComposeUrl } from "@/lib/mail";
 
 const pages = [
   { to: "/", label: "Home" },
@@ -42,7 +43,9 @@ export function SiteFooter() {
 
         <div className="flex items-center gap-3">
           <a
-            href={`mailto:${profile.contact.email}`}
+            href={gmailComposeUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="Email"
             className="glass magnetic flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:text-primary"
           >

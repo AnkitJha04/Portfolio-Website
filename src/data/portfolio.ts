@@ -24,6 +24,7 @@ export const profile = {
   contact: {
     phone: "+91 9867029717",
     email: "ankitjha2707@gmail.com",
+    academicEmail: "2023.ankitkumar.jha@ves.ac.in",
     github: "https://github.com/AnkitJha04",
     linkedin: "https://www.linkedin.com/in/ankitjha2707/",
     location: "Navi Mumbai, Maharashtra, India",
