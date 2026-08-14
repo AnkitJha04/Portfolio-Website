@@ -17,6 +17,7 @@ import { ClientOnly } from "@/components/ClientOnly";
 import { PageShell } from "@/components/PageShell";
 import { coverLetter, profile } from "@/data/portfolio";
 import { supabase } from "@/integrations/supabase/client";
+import { gmailComposeUrl } from "@/lib/mail";
 import portrait from "@/assets/ankit.jpg.asset.json";
 
 const GlobeScene = lazy(() => import("@/components/three/GlobeScene"));
@@ -91,7 +92,7 @@ function Contact() {
       icon: FiMail,
       label: "Email",
       value: profile.contact.email,
-      href: `mailto:${profile.contact.email}`,
+      href: gmailComposeUrl(),
     },
     { icon: FiGithub, label: "GitHub", value: "AnkitJha04", href: profile.contact.github },
     {
@@ -249,7 +250,12 @@ function Contact() {
             </button>
             <p className="font-mono text-[10px] leading-relaxed tracking-[0.15em] text-muted-foreground uppercase">
               Messages land in my inbox. You can also write directly to{" "}
-              <a className="text-primary" href={`mailto:${profile.contact.email}`}>
+              <a
+                className="text-primary"
+                href={gmailComposeUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {profile.contact.email}
               </a>
               .
