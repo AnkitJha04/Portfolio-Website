@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
 import { Logo } from "@/components/Logo";
+import { SocialIconLinks } from "@/components/SocialLinks";
 import { profile } from "@/data/portfolio";
-import { gmailComposeUrl } from "@/lib/mail";
 
 const pages = [
   { to: "/", label: "Home" },
@@ -42,33 +41,7 @@ export function SiteFooter() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
-            href={gmailComposeUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Email"
-            className="glass magnetic flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:text-primary"
-          >
-            <FiMail className="h-4 w-4" />
-          </a>
-          <a
-            href={profile.contact.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="glass magnetic flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:text-primary"
-          >
-            <FiGithub className="h-4 w-4" />
-          </a>
-          <a
-            href={profile.contact.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="glass magnetic flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:text-primary"
-          >
-            <FiLinkedin className="h-4 w-4" />
-          </a>
+          <SocialIconLinks />
         </div>
       </div>
     </footer>

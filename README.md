@@ -18,7 +18,7 @@ Ankitjhaportolio — Interactive Engineering Portfolio featuring dual-mode 3D We
 
 This repository contains the source code for my interactive engineering portfolio. It is designed to provide a clean, responsive, and immersive web experience to highlight the hardware, embedded systems, and software platforms I have developed. Built with a modern React and Vite stack, the application leverages 3D WebGL elements and fluid, algorithmic animations to present technical data, project architectures, and academic achievements in a highly professional, dual-theme format.
 
-LINK TO THE WEBSITE :- https://ankitjhaportfolio.lovable.app
+**Live site:** Deploy from this repo to your preferred host (Vercel, Cloudflare Pages, Netlify, etc.).
 
 ---
 
@@ -45,12 +45,12 @@ LINK TO THE WEBSITE :- https://ankitjhaportfolio.lovable.app
 
 ### 🛠️ Tech Stack
 
-- **Framework:** React 18 + Vite
+- **Framework:** React 19 + Vite + TanStack Start
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS
 - **3D Graphics:** Three.js, React Three Fiber (`@react-three/fiber`), Drei (`@react-three/drei`)
 - **Animations:** Framer Motion, Lenis (Smooth Scrolling)
-- **Forms & Logic:** React Hook Form, Zod, EmailJS
+- **Forms & Logic:** React Hook Form, Zod, Supabase
 - **Icons:** Lucide React / React Icons
 
 ---
@@ -59,19 +59,42 @@ LINK TO THE WEBSITE :- https://ankitjhaportfolio.lovable.app
 
 ```bash
 # 1. Clone the repository
-git clone (https://github.com/AnkitJha04/My-Portfolio-Website.git)
+git clone https://github.com/AnkitJha04/My-Portfolio-Website.git
 
 # 2. Navigate to project folder
-cd ankit-portfolio
+cd ankitjhaportfolio
 
 # 3. Install dependencies
 npm install
+# or: bun install
 
-# 4. Set up Environment Variables
-# Create a .env file and add your EmailJS keys for the contact form:
-# VITE_EMAILJS_SERVICE_ID=your_id
-# VITE_EMAILJS_TEMPLATE_ID=your_id
-# VITE_EMAILJS_PUBLIC_KEY=your_key
+# 4. Set up environment variables
+cp .env.example .env
+# Edit .env with your Supabase URL, publishable key, and SMTP app password
 
 # 5. Start local development server
 npm run dev
+```
+
+### ☁️ Deploy on Vercel
+
+1. Push this repo to GitHub (keep `.env` out of git — it is listed in `.gitignore`).
+2. Import the repository at [vercel.com/new](https://vercel.com/new).
+3. Keep the build command as `npm run build`.
+4. Add these environment variables in the Vercel project settings:
+
+| Name | Value |
+|------|--------|
+| `SUPABASE_URL` | your project URL |
+| `SUPABASE_PUBLISHABLE_KEY` | your publishable key |
+| `VITE_SUPABASE_URL` | same as `SUPABASE_URL` |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | same as `SUPABASE_PUBLISHABLE_KEY` |
+| `SMTP_HOST` | `smtp.gmail.com` |
+| `SMTP_PORT` | `587` |
+| `SMTP_USER` | `ankitjha2707@gmail.com` |
+| `SMTP_PASS` | Google App Password for that mailbox |
+| `MAIL_FROM` | `ankitjha2707@gmail.com` |
+| `MAIL_TO` | `ankitjha2707@gmail.com` |
+
+5. Deploy. Nitro detects Vercel and emits the serverless output automatically.
+

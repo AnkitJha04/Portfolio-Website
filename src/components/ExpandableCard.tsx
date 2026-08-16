@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { FiX } from "react-icons/fi";
+import { FiBox, FiX } from "react-icons/fi";
+import { SiFiverr } from "react-icons/si";
 
 export type ExpandableItem = {
   id: string;
@@ -11,6 +12,7 @@ export type ExpandableItem = {
   detail: string;
   tags?: readonly string[] | undefined;
   image?: string | undefined;
+  links?: readonly { label: string; href: string }[] | undefined;
 };
 
 function Tags({ tags }: { tags?: readonly string[] | undefined }) {
@@ -25,6 +27,30 @@ function Tags({ tags }: { tags?: readonly string[] | undefined }) {
           {tag}
         </span>
       ))}
+    </div>
+  );
+}
+
+function ItemLinks({ links }: { links?: readonly { label: string; href: string }[] | undefined }) {
+  if (!links?.length) return null;
+  return (
+    <div className="mt-6 flex flex-wrap gap-3">
+      {links.map((link) => {
+        const Icon = link.label === "Fiverr" ? SiFiverr : FiBox;
+        return (
+          <a
+            key={link.href}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="glass-soft magnetic inline-flex items-center gap-2 rounded-md px-4 py-2.5 font-mono text-[10px] tracking-[0.2em] text-foreground uppercase hover:text-primary"
+          >
+            <Icon className="h-4 w-4" />
+            {link.label}
+          </a>
+        );
+      })}
     </div>
   );
 }
@@ -193,6 +219,7 @@ export function ExpandableCardGrid({
                   {active.detail}
                 </motion.p>
                 <Tags tags={active.tags} />
+                <ItemLinks links={active.links} />
               </div>
             </motion.div>
           </div>

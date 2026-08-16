@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useState } from "react";
-import { FiArrowUpRight, FiGithub, FiLinkedin } from "react-icons/fi";
+import { FiArrowUpRight } from "react-icons/fi";
 import { ClientOnly } from "@/components/ClientOnly";
+import { SocialIconLinks } from "@/components/SocialLinks";
 import { profile, stats } from "@/data/portfolio";
-import portrait from "@/assets/ankit.jpg.asset.json";
+import portrait from "@/assets/Ankit.jpg";
 
 const HeroScene = lazy(() => import("@/components/three/HeroScene"));
 
@@ -109,30 +110,13 @@ function Index() {
             >
               Initiate Contact
             </Link>
-            <a
-              href={profile.contact.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              className="glass-soft magnetic flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:text-foreground"
-            >
-              <FiGithub className="h-4 w-4" />
-            </a>
-            <a
-              href={profile.contact.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="glass-soft magnetic flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:text-foreground"
-            >
-              <FiLinkedin className="h-4 w-4" />
-            </a>
+            <SocialIconLinks buttonClassName="glass-soft magnetic flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:text-foreground" />
           </div>
           </div>
           <div className="glass pointer-events-auto relative w-56 shrink-0 overflow-hidden rounded-2xl sm:w-64">
             <div className="relative">
               <img
-                src={portrait.url}
+                src={portrait}
                 alt="Portrait of Ankit Jha"
                 width={900}
                 height={1200}

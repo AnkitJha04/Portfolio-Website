@@ -27,6 +27,8 @@ export const profile = {
     academicEmail: "2023.ankitkumar.jha@ves.ac.in",
     github: "https://github.com/AnkitJha04",
     linkedin: "https://www.linkedin.com/in/ankitjha2707/",
+    fiverr: "https://www.fiverr.com/s/8zbbZy4",
+    cults3d: "https://cults3d.com/@ankitjha",
     location: "Navi Mumbai, Maharashtra, India",
   },
 } as const;
@@ -120,6 +122,11 @@ export const education = {
   ],
 } as const;
 
+export type ExperienceLink = {
+  label: string;
+  href: string;
+};
+
 export type ExperienceEntry = {
   id: string;
   company: string;
@@ -128,6 +135,7 @@ export type ExperienceEntry = {
   oneLiner: string;
   detail: string;
   stack: string[];
+  links?: ExperienceLink[];
 };
 
 export const experience: ExperienceEntry[] = [
@@ -171,6 +179,20 @@ export const experience: ExperienceEntry[] = [
     stack: ["Strategy", "Business Development"],
   },
   {
+    id: "freelance-hardware",
+    company: "Cults3D / Fiverr",
+    role: "PCB Design & 3D CAD Freelancer",
+    period: "Ongoing",
+    oneLiner: "Custom PCB layouts and production-ready 3D CAD models for global clients.",
+    detail:
+      "Freelancing on Cults3D and Fiverr — delivering KiCAD PCB designs (schematic capture, layout, DRC) and 3D CAD models in Fusion 360 and Onshape for enclosures, mechanical parts, and printable assets.",
+    stack: ["KiCAD", "Fusion 360", "Onshape", "PCB Design", "3D CAD"],
+    links: [
+      { label: "Fiverr", href: profile.contact.fiverr },
+      { label: "Cults3D", href: profile.contact.cults3d },
+    ],
+  },
+  {
     id: "freelance",
     company: "Freelance / Fiverr",
     role: "Autonomous & AI Solutions",
@@ -179,6 +201,7 @@ export const experience: ExperienceEntry[] = [
     detail:
       "Actively delivering custom autonomous and AI solutions for global clients, from research and prototyping through to hand-off.",
     stack: ["AI", "Computer Vision", "Embedded"],
+    links: [{ label: "Fiverr", href: profile.contact.fiverr }],
   },
 ];
 

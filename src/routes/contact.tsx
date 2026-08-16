@@ -2,12 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import {
   FiDownload,
-  FiGithub,
-  FiLinkedin,
-  FiMail,
   FiMapPin,
   FiPhone,
   FiSend,
@@ -15,10 +11,12 @@ import {
 import { toast } from "sonner";
 import { ClientOnly } from "@/components/ClientOnly";
 import { PageShell } from "@/components/PageShell";
+import { socialLinks } from "@/components/SocialLinks";
 import { coverLetter, profile } from "@/data/portfolio";
-import { supabase } from "@/integrations/supabase/client";
+import { contactMessageSchema, type ContactMessage } from "@/lib/contact-schema";
 import { gmailComposeUrl } from "@/lib/mail";
-import portrait from "@/assets/ankit.jpg.asset.json";
+import { sendContactMessage } from "@/server/send-contact-message";
+import portrait from "@/assets/Ankit.jpg";
 
 const GlobeScene = lazy(() => import("@/components/three/GlobeScene"));
 
@@ -43,13 +41,8 @@ export const Route = createFileRoute("/contact")({
   component: Contact,
 });
 
-const schema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.string().email("Enter a valid email address"),
-  subject: z.string().min(3, "Subject must be at least 3 characters"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
-});
-type FormValues = z.infer<typeof schema>;
+const schema = contactMessageSchema;
+type FormValues = ContactMessage;
 
 const fieldClass =
   "glass-soft w-full rounded-md px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring";
@@ -64,21 +57,14 @@ function Contact() {
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
 
   const onSubmit = async (values: FormValues) => {
-    const { error } = await supabase.from("contact_messages").insert({
-      name: values.name,
-      email: values.email,
-      subject: values.subject,
-      message: values.message,
-    });
-
-    if (error) {
+    try {
+      await sendContactMessage({ data: values });
+      setSent(true);
+      toast.success("Message sent — I'll reply to your email soon.");
+      reset();
+    } catch {
       toast.error("Message could not be sent. Please email me directly.");
-      return;
     }
-
-    setSent(true);
-    toast.success("Message received — I'll reply to your email soon.");
-    reset();
   };
 
   const channels = [
@@ -88,19 +74,12 @@ function Contact() {
       value: profile.contact.phone,
       href: `tel:${profile.contact.phone.replace(/\s/g, "")}`,
     },
-    {
-      icon: FiMail,
-      label: "Email",
-      value: profile.contact.email,
-      href: gmailComposeUrl(),
-    },
-    { icon: FiGithub, label: "GitHub", value: "AnkitJha04", href: profile.contact.github },
-    {
-      icon: FiLinkedin,
-      label: "LinkedIn",
-      value: "ankitjha2707",
-      href: profile.contact.linkedin,
-    },
+    ...socialLinks.map((s) => ({
+      icon: s.Icon,
+      label: s.label,
+      value: s.handle,
+      href: s.href,
+    })),
   ];
 
   return (
@@ -121,7 +100,7 @@ function Contact() {
           <div className="border-t border-border p-7">
             <div className="flex items-center gap-4">
               <img
-                src={portrait.url}
+                src={portrait}
                 alt="Portrait of Ankit Jha"
                 width={900}
                 height={1200}
@@ -249,7 +228,7 @@ function Contact() {
               {isSubmitting ? "Sending…" : sent ? "Send another" : "Send message"}
             </button>
             <p className="font-mono text-[10px] leading-relaxed tracking-[0.15em] text-muted-foreground uppercase">
-              Messages land in my inbox. You can also write directly to{" "}
+              You can also write directly to{" "}
               <a
                 className="text-primary"
                 href={gmailComposeUrl()}

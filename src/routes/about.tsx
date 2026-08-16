@@ -4,7 +4,7 @@ import { PageShell } from "@/components/PageShell";
 import { profile, skillMatrix, stats } from "@/data/portfolio";
 import labImg from "@/assets/lab.jpg";
 import workbenchImg from "@/assets/workbench.jpg";
-import portrait from "@/assets/ankit.jpg.asset.json";
+import portrait from "@/assets/Ankit.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -37,7 +37,7 @@ function About() {
       <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
         <div className="glass overflow-hidden rounded-2xl">
           <img
-            src={portrait.url}
+            src={portrait}
             alt="Portrait of Ankit Jha on the VESIT campus"
             width={900}
             height={1200}

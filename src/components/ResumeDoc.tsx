@@ -20,6 +20,8 @@ export function ResumeDoc() {
           {profile.contact.phone} · {profile.contact.email} · {profile.contact.location}
           <br />
           {profile.contact.github} · {profile.contact.linkedin}
+          <br />
+          {profile.contact.fiverr} · {profile.contact.cults3d}
         </p>
       </header>
 

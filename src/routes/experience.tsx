@@ -10,12 +10,12 @@ export const Route = createFileRoute("/experience")({
       {
         name: "description",
         content:
-          "Engineering experience: founding hardware intern at PathX, MedTech electronics at Hydralite, robotics software at Acceluss Robotics, plus freelance AI work.",
+          "Engineering experience: founding hardware intern at PathX, MedTech electronics at Hydralite, robotics software at Acceluss Robotics, plus freelance AI, PCB design and 3D CAD work.",
       },
       { property: "og:title", content: "Experience — Ankit Jha" },
       {
         property: "og:description",
-        content: "Drone infrastructure, medical electronics, robotic arm control and freelance AI.",
+        content: "Drone infrastructure, medical electronics, robotic arm control, freelance AI, PCB design and 3D CAD.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -33,6 +33,7 @@ function Experience() {
     oneLiner: e.oneLiner,
     detail: e.detail,
     tags: e.stack,
+    links: e.links,
   }));
 
   return (
