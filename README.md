@@ -18,7 +18,7 @@ Ankitjhaportolio — Interactive Engineering Portfolio featuring dual-mode 3D We
 
 This repository contains the source code for my interactive engineering portfolio. It is designed to provide a clean, responsive, and immersive web experience to highlight the hardware, embedded systems, and software platforms I have developed. Built with a modern React and Vite stack, the application leverages 3D WebGL elements and fluid, algorithmic animations to present technical data, project architectures, and academic achievements in a highly professional, dual-theme format.
 
-**Live site:** Deploy from this repo to your preferred host (Vercel, Cloudflare Pages, Netlify, etc.).
+**Live site:** 
 
 ---
 
@@ -80,8 +80,8 @@ npm run dev
 
 1. Push this repo to GitHub (keep `.env` out of git — it is listed in `.gitignore`).
 2. Import the repository at [vercel.com/new](https://vercel.com/new).
-3. Keep the build command as `npm run build`.
-4. Add these environment variables in the Vercel project settings:
+3. Keep the framework preset as **TanStack Start** (do not set it to Other / null).
+4. Add these environment variables in the Vercel project settings (**Production** + **Preview**), then **redeploy**:
 
 | Name | Value |
 |------|--------|
@@ -90,7 +90,7 @@ npm run dev
 | `VITE_SUPABASE_URL` | same as `SUPABASE_URL` |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | same as `SUPABASE_PUBLISHABLE_KEY` |
 | `SMTP_HOST` | `smtp.gmail.com` |
-| `SMTP_PORT` | `587` |
+| `SMTP_PORT` | `465` (use `587` locally if you prefer) |
 | `SMTP_USER` | `ankitjha2707@gmail.com` |
 | `SMTP_PASS` | Google App Password for that mailbox |
 | `MAIL_FROM` | `ankitjha2707@gmail.com` |

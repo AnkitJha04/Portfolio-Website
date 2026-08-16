@@ -11,27 +11,34 @@ function escapeHtml(value: string) {
     .replaceAll('"', "&quot;");
 }
 
+function env(name: string) {
+  return process.env[name]?.trim() || undefined;
+}
+
 export const sendContactMessage = createServerFn({ method: "POST" })
   .validator(contactMessageSchema)
   .handler(async ({ data }) => {
-    const user = process.env["SMTP_USER"];
-    const pass = process.env["SMTP_PASS"];
+    const user = env("SMTP_USER");
+    const pass = env("SMTP_PASS");
 
     if (!user || !pass) {
-      console.error("[contact] SMTP_USER / SMTP_PASS are missing. Restart npm run dev after editing .env.");
-      throw new Error("Email is not configured on the server.");
+      console.error("[contact] SMTP_USER / SMTP_PASS missing at runtime.");
+      return { ok: false as const, reason: "not_configured" };
     }
 
-    const from = profile.contact.email;
-    const to = profile.contact.email;
-    const host = process.env["SMTP_HOST"] ?? "smtp.gmail.com";
-    const port = Number(process.env["SMTP_PORT"] ?? "587");
+    const from = env("MAIL_FROM") ?? profile.contact.email;
+    const to = env("MAIL_TO") ?? profile.contact.email;
+    const host = env("SMTP_HOST") ?? "smtp.gmail.com";
+    const port = Number(env("SMTP_PORT") ?? (process.env["VERCEL"] ? "465" : "587"));
 
     const transporter = nodemailer.createTransport({
       host,
       port,
       secure: port === 465,
       auth: { user, pass },
+      connectionTimeout: 15_000,
+      greetingTimeout: 15_000,
+      socketTimeout: 15_000,
     });
 
     const text = [
@@ -57,10 +64,9 @@ export const sendContactMessage = createServerFn({ method: "POST" })
         text,
         html,
       });
+      return { ok: true as const };
     } catch (error) {
       console.error("[contact] SMTP send failed:", error);
-      throw error;
+      return { ok: false as const, reason: "send_failed" };
     }
-
-    return { ok: true as const };
   });

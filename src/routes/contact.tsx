@@ -58,7 +58,11 @@ function Contact() {
 
   const onSubmit = async (values: FormValues) => {
     try {
-      await sendContactMessage({ data: values });
+      const result = await sendContactMessage({ data: values });
+      if (!result.ok) {
+        toast.error("Message could not be sent. Please email me directly.");
+        return;
+      }
       setSent(true);
       toast.success("Message sent — I'll reply to your email soon.");
       reset();
