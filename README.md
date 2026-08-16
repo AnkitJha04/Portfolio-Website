@@ -18,7 +18,7 @@ Ankitjhaportolio — Interactive Engineering Portfolio featuring dual-mode 3D We
 
 This repository contains the source code for my interactive engineering portfolio. It is designed to provide a clean, responsive, and immersive web experience to highlight the hardware, embedded systems, and software platforms I have developed. Built with a modern React and Vite stack, the application leverages 3D WebGL elements and fluid, algorithmic animations to present technical data, project architectures, and academic achievements in a highly professional, dual-theme format.
 
-**Live site:** 
+**Live site:** https://portfolio-website-dnzrnfo2j-ankit-jha-s-projects.vercel.app/
 
 ---
 
