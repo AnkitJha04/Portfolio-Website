@@ -52,7 +52,7 @@ function TypedRoles() {
   }, [text, deleting, index]);
 
   return (
-    <p className="font-mono text-sm text-primary sm:text-base">
+    <p className="font-mono text-sm break-words text-primary sm:text-base">
       {text}
       <span className="animate-caret ml-0.5 inline-block">_</span>
     </p>
@@ -82,14 +82,14 @@ function Index() {
       <div className="pointer-events-none relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col justify-between px-5 pt-32 pb-16 sm:px-10 sm:pt-36">
         <div className="animate-rise flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-3xl">
-          <p className="font-mono text-[11px] tracking-[0.45em] text-muted-foreground uppercase">
+          <p className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase sm:text-[11px] sm:tracking-[0.45em]">
             Autonomous Systems / Embedded AI / Kinematics
           </p>
-          <h1 className="mt-5 text-6xl leading-[0.86] font-bold sm:text-8xl lg:text-[8rem]">
+          <h1 className="mt-5 text-[clamp(2.75rem,14vw,8rem)] leading-[0.9] font-bold break-words">
             <span className="block">{profile.firstName}</span>
             <span className="neon-text block">{profile.lastName}</span>
           </h1>
-          <div className="mt-6 h-6">
+          <div className="mt-6 min-h-6">
             <TypedRoles />
           </div>
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground">
@@ -113,7 +113,7 @@ function Index() {
             <SocialIconLinks buttonClassName="glass-soft magnetic flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:text-foreground" />
           </div>
           </div>
-          <div className="glass pointer-events-auto relative w-56 shrink-0 overflow-hidden rounded-2xl sm:w-64">
+          <div className="glass pointer-events-auto relative mx-auto w-full max-w-64 overflow-hidden rounded-2xl lg:mx-0">
             <div className="relative">
               <img
                 src={portrait}
@@ -146,7 +146,7 @@ function Index() {
               } ${i < 2 ? "border-b border-border sm:border-b-0" : ""} sm:border-r sm:last:border-r-0`}
             >
               <p className="font-display text-2xl font-bold sm:text-3xl">{s.value}</p>
-              <p className="mt-1 font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
+              <p className="mt-1 font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase sm:tracking-[0.25em]">
                 {s.label}
               </p>
             </div>

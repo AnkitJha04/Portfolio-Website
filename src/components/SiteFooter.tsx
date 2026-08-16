@@ -14,8 +14,8 @@ const pages = [
 
 export function SiteFooter() {
   return (
-    <footer className="relative z-10 px-5 pb-32 sm:px-10">
-      <div className="glass-soft mx-auto flex max-w-6xl flex-col gap-8 rounded-2xl p-7 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
+    <footer className="relative z-10 px-4 pb-16 sm:px-10 sm:pb-24">
+      <div className="glass-soft mx-auto flex max-w-6xl min-w-0 flex-col gap-8 rounded-2xl p-5 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-center gap-4">
           <Logo />
           <div>
@@ -40,7 +40,7 @@ export function SiteFooter() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-3">
           <SocialIconLinks />
         </div>
       </div>

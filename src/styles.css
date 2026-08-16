@@ -72,9 +72,14 @@
 
 html {
   color-scheme: dark;
+  overflow-x: hidden;
 }
 html.light {
   color-scheme: light;
+}
+body {
+  overflow-x: hidden;
+  min-width: 0;
 }
 
 :root {

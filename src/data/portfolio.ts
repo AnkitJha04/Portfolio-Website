@@ -20,7 +20,7 @@ export const profile = {
     "Building Autonomous Systems",
     "Architecting the Future",
   ],
-  bio: "Born in Darbhanga, Bihar, and based in Navi Mumbai, my journey is driven by a relentless curiosity to bridge software intelligence with mechanical capability. As an Automation & Robotics Engineering student, I build end-to-end intelligent systems—from custom PCB hardware and embedded programming to large-scale AI models. My mission is to engineer the tools and autonomous systems that will define the next century of human progress.",
+  bio: "As an Automation & Robotics Engineering student, my work is driven by the challenge of translating digital intelligence into physical execution. I specialize in full-stack hardware and software development, engineering everything from custom PCBs and low-latency kinematic controls to deploying localized large language models. My mission is to build the autonomous tools and resilient systems that will drive the next generation of technological progress.",
   contact: {
     phone: "+91 9867029717",
     email: "ankitjha2707@gmail.com",
@@ -80,6 +80,8 @@ export const skillMatrix = [
 
 export const education = {
   degree: "B.E. Automation & Robotics Engineering",
+  major: "Automation & Robotics Engineering",
+  minor: "Artificial Intelligence & Machine Learning (AIML)",
   institution: "Vivekanand Education Society's Institute of Technology (VESIT)",
   period: "Graduating May 2027",
   cgpa: "9.32 CGPA",
@@ -91,16 +93,12 @@ export const education = {
     { term: "Sem 5", sgpi: 9.05 },
     { term: "Sem 6", sgpi: 9.5 },
   ],
-  exams: [
-    { name: "JEE Mains 2023", result: "78 percentile" },
-    { name: "MHTCET 2023", result: "90 percentile" },
-  ],
   timeline: [
     {
       title: "B.E. Automation and Robotics",
       place: "VESIT, Mumbai",
       period: "Graduating May 2027",
-      detail: "Current CGPA 9.32 across six completed semesters.",
+      detail: "Major in Automation & Robotics with a minor in AIML. Current CGPA 9.32 across six completed semesters.",
     },
     {
       title: "Higher Secondary (12th), CBSE",

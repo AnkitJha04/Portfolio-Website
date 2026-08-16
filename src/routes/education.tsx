@@ -9,12 +9,12 @@ export const Route = createFileRoute("/education")({
       {
         name: "description",
         content:
-          "Academic record of Ankit Jha: B.E. Automation & Robotics at VESIT (9.32 CGPA), semester SGPIs, entrance exams and schooling.",
+          "Academic record of Ankit Jha: B.E. Automation & Robotics at VESIT with a minor in AIML (9.32 CGPA).",
       },
       { property: "og:title", content: "Education — Ankit Jha" },
       {
         property: "og:description",
-        content: "VESIT B.E. Automation & Robotics, semester-wise SGPI and entrance results.",
+        content: "VESIT B.E. Automation & Robotics with a minor in AIML.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -29,9 +29,9 @@ function Education() {
     <PageShell
       eyebrow="Academics / 02"
       title="Education"
-      intro="Semester-wise academic record, entrance results and schooling — laid out as a single technical timeline."
+      intro="Major in Automation & Robotics with a minor in AIML — semester record and schooling as a single timeline."
     >
-      <section className="glass rounded-2xl p-7 sm:p-9">
+      <section className="glass rounded-2xl p-5 sm:p-9">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="font-display text-2xl font-semibold sm:text-3xl">
@@ -39,12 +39,31 @@ function Education() {
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">{education.institution}</p>
           </div>
-          <p className="neon-text font-display text-4xl font-bold">{education.cgpa}</p>
+          <p className="neon-text font-display text-3xl font-bold sm:text-4xl">{education.cgpa}</p>
         </div>
         <div className="neon-rule mt-6" />
         <p className="mt-5 font-mono text-[11px] tracking-[0.25em] text-primary uppercase">
           {education.period}
         </p>
+
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <article className="glass-soft rounded-xl p-5">
+            <p className="font-mono text-[10px] tracking-[0.3em] text-primary uppercase">Major</p>
+            <h3 className="mt-3 font-display text-lg font-semibold sm:text-xl">
+              {education.major}
+            </h3>
+            <p className="mt-2 text-sm text-muted-foreground">{education.degree}</p>
+          </article>
+          <article className="glass-soft rounded-xl p-5">
+            <p className="font-mono text-[10px] tracking-[0.3em] text-primary uppercase">Minor</p>
+            <h3 className="mt-3 font-display text-lg font-semibold sm:text-xl">
+              {education.minor}
+            </h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Pursued alongside the Automation & Robotics major at VESIT.
+            </p>
+          </article>
+        </div>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {education.semesters.map((s) => (
@@ -67,18 +86,6 @@ function Education() {
             </div>
           ))}
         </div>
-      </section>
-
-      <section className="mt-10 grid gap-5 sm:grid-cols-2">
-        {education.exams.map((e) => (
-          <article key={e.name} className="glass tilt-card rounded-xl p-6">
-            <p className="font-mono text-[10px] tracking-[0.3em] text-accent uppercase">
-              Entrance Exam
-            </p>
-            <h3 className="mt-3 text-xl font-semibold">{e.name}</h3>
-            <p className="mt-2 font-display text-2xl font-bold text-primary">{e.result}</p>
-          </article>
-        ))}
       </section>
 
       <section className="mt-14">

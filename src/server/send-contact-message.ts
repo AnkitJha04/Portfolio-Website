@@ -18,6 +18,7 @@ export const sendContactMessage = createServerFn({ method: "POST" })
     const pass = process.env["SMTP_PASS"];
 
     if (!user || !pass) {
+      console.error("[contact] SMTP_USER / SMTP_PASS are missing. Restart npm run dev after editing .env.");
       throw new Error("Email is not configured on the server.");
     }
 
@@ -47,14 +48,19 @@ export const sendContactMessage = createServerFn({ method: "POST" })
       <p style="white-space:pre-wrap">${escapeHtml(data.message)}</p>
     `;
 
-    await transporter.sendMail({
-      from: `"${data.name} via Portfolio" <${from}>`,
-      to,
-      replyTo: `"${data.name}" <${data.email}>`,
-      subject: `Portfolio: ${data.subject}`,
-      text,
-      html,
-    });
+    try {
+      await transporter.sendMail({
+        from: `"Portfolio" <${from}>`,
+        to,
+        replyTo: `"${data.name}" <${data.email}>`,
+        subject: `Portfolio: ${data.subject}`,
+        text,
+        html,
+      });
+    } catch (error) {
+      console.error("[contact] SMTP send failed:", error);
+      throw error;
+    }
 
     return { ok: true as const };
   });

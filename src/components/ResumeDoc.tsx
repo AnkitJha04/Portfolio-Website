@@ -37,11 +37,11 @@ export function ResumeDoc() {
           {education.period}), {education.cgpa}
         </p>
         <p>
-          Semester SGPI:{" "}
-          {education.semesters.map((s) => `${s.term}: ${s.sgpi.toFixed(2)}`).join(" | ")}
+          <strong>Major:</strong> {education.major} · <strong>Minor:</strong> {education.minor}
         </p>
         <p>
-          Entrance: {education.exams.map((e) => `${e.name} — ${e.result}`).join(" | ")}
+          Semester SGPI:{" "}
+          {education.semesters.map((s) => `${s.term}: ${s.sgpi.toFixed(2)}`).join(" | ")}
         </p>
         {education.timeline.slice(1).map((t) => (
           <p key={t.title}>

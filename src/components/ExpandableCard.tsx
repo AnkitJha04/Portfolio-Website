@@ -156,7 +156,7 @@ export function ExpandableCardGrid({
               role="dialog"
               aria-modal="true"
               aria-label={active.title}
-              className="glass relative max-h-[86vh] w-full max-w-2xl overflow-y-auto rounded-2xl"
+              className="glass relative max-h-[86vh] w-full max-w-2xl overflow-y-auto overflow-x-hidden rounded-2xl"
             >
               {active.image && (
                 <motion.div

@@ -18,7 +18,7 @@ export const Route = createFileRoute("/about")({
       { property: "og:title", content: "About — Ankit Jha" },
       {
         property: "og:description",
-        content: "From Darbhanga to Navi Mumbai — bridging software intelligence with mechanical capability.",
+        content: "From custom PCBs and kinematic control to localized LLMs — building autonomous tools and resilient systems.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -32,7 +32,7 @@ function About() {
     <PageShell
       eyebrow="Profile / 01"
       title="About"
-      intro="Bridging software intelligence with mechanical capability — from custom PCBs to large-scale AI models."
+      intro="Translating digital intelligence into physical execution — from custom PCBs and kinematic control to localized LLMs."
     >
       <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
         <div className="glass overflow-hidden rounded-2xl">
@@ -41,7 +41,7 @@ function About() {
             alt="Portrait of Ankit Jha on the VESIT campus"
             width={900}
             height={1200}
-            className="h-72 w-full object-cover object-top sm:h-[26rem] lg:h-full"
+            className="h-56 w-full object-cover object-top sm:h-[26rem] lg:h-full lg:min-h-[28rem]"
           />
         </div>
         <div className="glass overflow-hidden rounded-2xl">

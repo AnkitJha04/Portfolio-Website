@@ -109,8 +109,9 @@ function Contact() {
               />
               <div className="min-w-0">
                 <p className="font-display text-lg font-semibold">{profile.name}</p>
-                <p className="mt-1 flex items-center gap-2 font-mono text-[10px] tracking-[0.25em] text-primary uppercase">
-                  <FiMapPin className="h-3.5 w-3.5" /> {profile.contact.location}
+                <p className="mt-1 flex min-w-0 items-center gap-2 font-mono text-[10px] tracking-[0.12em] text-primary uppercase sm:tracking-[0.25em]">
+                  <FiMapPin className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">{profile.contact.location}</span>
                 </p>
               </div>
             </div>
