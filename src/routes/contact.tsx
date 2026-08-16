@@ -14,7 +14,7 @@ import { PageShell } from "@/components/PageShell";
 import { socialLinks } from "@/components/SocialLinks";
 import { coverLetter, profile } from "@/data/portfolio";
 import { contactMessageSchema, type ContactMessage } from "@/lib/contact-schema";
-import { gmailComposeUrl } from "@/lib/mail";
+import { gmailComposeUrl, deliverContactHttp } from "@/lib/mail";
 import { sendContactMessage } from "@/server/send-contact-message";
 import portrait from "@/assets/Ankit.jpg";
 
@@ -59,10 +59,18 @@ function Contact() {
   const onSubmit = async (values: FormValues) => {
     try {
       const result = await sendContactMessage({ data: values });
-      if (!result.ok) {
-        toast.error("Message could not be sent. Please email me directly.");
+      if (result.ok) {
+        setSent(true);
+        toast.success("Message sent — I'll reply to your email soon.");
+        reset();
         return;
       }
+    } catch (error) {
+      console.error("[contact] server function failed:", error);
+    }
+
+    try {
+      await deliverContactHttp(values);
       setSent(true);
       toast.success("Message sent — I'll reply to your email soon.");
       reset();
