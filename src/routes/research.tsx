@@ -54,9 +54,7 @@ function Research() {
                 {paper.field}
               </p>
               <div className="neon-rule mt-5" />
-              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-                {paper.abstract}
-              </p>
+              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{paper.abstract}</p>
               <p className="mt-6 font-mono text-[10px] tracking-[0.25em] text-muted-foreground uppercase">
                 Concept render — illustrative
               </p>

@@ -32,9 +32,7 @@ export function Logo({ className = "" }: { className?: string }) {
         <circle cx="27" cy="37" r="3.2" fill="none" stroke="url(#aj-grad)" strokeWidth="2" />
         <circle cx="27" cy="37" r="1" fill="url(#aj-grad)" />
       </svg>
-      <span className="font-display text-sm font-bold tracking-[0.35em] text-foreground">
-        AJ
-      </span>
+      <span className="font-display text-sm font-bold tracking-[0.35em] text-foreground">AJ</span>
     </span>
   );
 }

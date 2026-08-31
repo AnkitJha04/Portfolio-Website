@@ -35,12 +35,12 @@ export async function deliverContactHttp(data: ContactMessage, to = profile.cont
     }),
   });
 
-  const payload = (await response.json().catch(() => null)) as
-    | { success?: string | boolean; message?: string }
-    | null;
+  const payload = (await response.json().catch(() => null)) as {
+    success?: string | boolean;
+    message?: string;
+  } | null;
 
-  const succeeded =
-    response.ok && (payload?.success === true || payload?.success === "true");
+  const succeeded = response.ok && (payload?.success === true || payload?.success === "true");
 
   if (!succeeded) {
     throw new Error(payload?.message ?? `FormSubmit failed (${response.status})`);

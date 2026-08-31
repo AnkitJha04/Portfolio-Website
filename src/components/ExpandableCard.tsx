@@ -130,9 +130,7 @@ export function ExpandableCardGrid({
                 </motion.p>
               )}
               <div className="neon-rule mt-4" />
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                {item.oneLiner}
-              </p>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{item.oneLiner}</p>
               <span className="mt-5 inline-block font-mono text-[10px] tracking-[0.25em] text-primary uppercase">
                 Expand →
               </span>
