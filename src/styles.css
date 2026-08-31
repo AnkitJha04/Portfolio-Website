@@ -111,7 +111,9 @@ body {
   --glow-primary: oklch(0.55 0.21 262);
   --glow-accent: oklch(0.52 0.24 292);
   --gradient-neon: linear-gradient(120deg, var(--glow-primary), var(--glow-accent));
-  --shadow-glow: 0 0 0 1px var(--glass-border), 0 24px 60px -24px color-mix(in oklab, var(--glow-primary) 45%, transparent);
+  --shadow-glow:
+    0 0 0 1px var(--glass-border),
+    0 24px 60px -24px color-mix(in oklab, var(--glow-primary) 45%, transparent);
 
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -156,7 +158,9 @@ body {
   --glow-primary: oklch(0.62 0.2 259);
   --glow-accent: oklch(0.55 0.24 293);
   --gradient-neon: linear-gradient(120deg, var(--glow-primary), var(--glow-accent));
-  --shadow-glow: 0 0 0 1px var(--glass-border), 0 30px 80px -30px color-mix(in oklab, var(--glow-primary) 60%, transparent);
+  --shadow-glow:
+    0 0 0 1px var(--glass-border),
+    0 30px 80px -30px color-mix(in oklab, var(--glow-primary) 60%, transparent);
 
   --chart-1: oklch(0.62 0.2 259);
   --chart-2: oklch(0.55 0.24 293);
@@ -218,7 +222,9 @@ body {
 }
 
 @utility glow-ring {
-  box-shadow: 0 0 0 1px var(--glass-border), 0 0 40px -12px var(--glow-primary);
+  box-shadow:
+    0 0 0 1px var(--glass-border),
+    0 0 40px -12px var(--glow-primary);
 }
 
 @utility magnetic {

@@ -74,44 +74,43 @@ function Index() {
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            "radial-gradient(70% 50% at 50% 45%, transparent, var(--background) 92%)",
+          background: "radial-gradient(70% 50% at 50% 45%, transparent, var(--background) 92%)",
         }}
       />
 
       <div className="pointer-events-none relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col justify-between px-5 pt-32 pb-16 sm:px-10 sm:pt-36">
         <div className="animate-rise flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-3xl">
-          <p className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase sm:text-[11px] sm:tracking-[0.45em]">
-            Autonomous Systems / Embedded AI / Kinematics
-          </p>
-          <h1 className="mt-5 text-[clamp(2.75rem,14vw,8rem)] leading-[0.9] font-bold break-words">
-            <span className="block">{profile.firstName}</span>
-            <span className="neon-text block">{profile.lastName}</span>
-          </h1>
-          <div className="mt-6 min-h-6">
-            <TypedRoles />
-          </div>
-          <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            {profile.tagline}
-          </p>
+            <p className="font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase sm:text-[11px] sm:tracking-[0.45em]">
+              Autonomous Systems / Embedded AI / Kinematics
+            </p>
+            <h1 className="mt-5 text-[clamp(2.75rem,14vw,8rem)] leading-[0.9] font-bold break-words">
+              <span className="block">{profile.firstName}</span>
+              <span className="neon-text block">{profile.lastName}</span>
+            </h1>
+            <div className="mt-6 min-h-6">
+              <TypedRoles />
+            </div>
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground">
+              {profile.tagline}
+            </p>
 
-          <div className="pointer-events-auto mt-9 flex flex-wrap items-center gap-3">
-            <Link
-              to="/projects"
-              className="magnetic inline-flex items-center gap-2 rounded-md px-6 py-3 font-display text-xs font-semibold tracking-[0.18em] text-primary-foreground uppercase"
-              style={{ background: "var(--gradient-neon)" }}
-            >
-              Featured Systems <FiArrowUpRight className="h-4 w-4" />
-            </Link>
-            <Link
-              to="/contact"
-              className="glass-soft magnetic inline-flex items-center gap-2 rounded-md px-6 py-3 font-display text-xs font-semibold tracking-[0.18em] text-foreground uppercase"
-            >
-              Initiate Contact
-            </Link>
-            <SocialIconLinks buttonClassName="glass-soft magnetic flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:text-foreground" />
-          </div>
+            <div className="pointer-events-auto mt-9 flex flex-wrap items-center gap-3">
+              <Link
+                to="/projects"
+                className="magnetic inline-flex items-center gap-2 rounded-md px-6 py-3 font-display text-xs font-semibold tracking-[0.18em] text-primary-foreground uppercase"
+                style={{ background: "var(--gradient-neon)" }}
+              >
+                Featured Systems <FiArrowUpRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/contact"
+                className="glass-soft magnetic inline-flex items-center gap-2 rounded-md px-6 py-3 font-display text-xs font-semibold tracking-[0.18em] text-foreground uppercase"
+              >
+                Initiate Contact
+              </Link>
+              <SocialIconLinks buttonClassName="glass-soft magnetic flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:text-foreground" />
+            </div>
           </div>
           <div className="glass pointer-events-auto relative mx-auto w-full max-w-64 overflow-hidden rounded-2xl lg:mx-0">
             <div className="relative">

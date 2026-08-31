@@ -23,9 +23,7 @@ export function PageShell({
       />
       <div className="relative mx-auto max-w-6xl">
         <header className="animate-rise">
-          <p className="font-mono text-[11px] tracking-[0.4em] text-primary uppercase">
-            {eyebrow}
-          </p>
+          <p className="font-mono text-[11px] tracking-[0.4em] text-primary uppercase">{eyebrow}</p>
           <h1 className="mt-4 text-4xl font-bold break-words sm:text-6xl">{title}</h1>
           {intro && (
             <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
