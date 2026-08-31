@@ -9,7 +9,8 @@
 
 > **"Engineering reliable autonomous systems by bridging software intelligence with mechanical capability."**
 
-### 📌 Repository Description 
+### 📌 Repository Description
+
 Ankitjhaportolio — Interactive Engineering Portfolio featuring dual-mode 3D WebGL environments, dynamic UI layouts, and 10+ hardware/software project showcases built with React 18, Vite, TypeScript, Three.js & Tailwind CSS.
 
 ---
@@ -83,18 +84,17 @@ npm run dev
 3. Keep the framework preset as **TanStack Start** (do not set it to Other / null).
 4. Add these environment variables in the Vercel project settings (**Production** + **Preview**), then **redeploy**:
 
-| Name | Value |
-|------|--------|
-| `SUPABASE_URL` | your project URL |
-| `SUPABASE_PUBLISHABLE_KEY` | your publishable key |
-| `VITE_SUPABASE_URL` | same as `SUPABASE_URL` |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | same as `SUPABASE_PUBLISHABLE_KEY` |
-| `SMTP_HOST` | `smtp.gmail.com` |
-| `SMTP_PORT` | `465` (use `587` locally if you prefer) |
-| `SMTP_USER` | `ankitjha2707@gmail.com` |
-| `SMTP_PASS` | Google App Password for that mailbox |
-| `MAIL_FROM` | `ankitjha2707@gmail.com` |
-| `MAIL_TO` | `ankitjha2707@gmail.com` |
+| Name                            | Value                                   |
+| ------------------------------- | --------------------------------------- |
+| `SUPABASE_URL`                  | your project URL                        |
+| `SUPABASE_PUBLISHABLE_KEY`      | your publishable key                    |
+| `VITE_SUPABASE_URL`             | same as `SUPABASE_URL`                  |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | same as `SUPABASE_PUBLISHABLE_KEY`      |
+| `SMTP_HOST`                     | `smtp.gmail.com`                        |
+| `SMTP_PORT`                     | `465` (use `587` locally if you prefer) |
+| `SMTP_USER`                     | `ankitjha2707@gmail.com`                |
+| `SMTP_PASS`                     | Google App Password for that mailbox    |
+| `MAIL_FROM`                     | `ankitjha2707@gmail.com`                |
+| `MAIL_TO`                       | `ankitjha2707@gmail.com`                |
 
 5. Deploy. Nitro detects Vercel and emits the serverless output automatically.
-

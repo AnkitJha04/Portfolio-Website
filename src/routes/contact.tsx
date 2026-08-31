@@ -2,12 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  FiDownload,
-  FiMapPin,
-  FiPhone,
-  FiSend,
-} from "react-icons/fi";
+import { FiDownload, FiMapPin, FiPhone, FiSend } from "react-icons/fi";
 import { toast } from "sonner";
 import { ClientOnly } from "@/components/ClientOnly";
 import { PageShell } from "@/components/PageShell";

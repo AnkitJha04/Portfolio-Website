@@ -15,7 +15,8 @@ export const Route = createFileRoute("/initiatives")({
       { property: "og:title", content: "Initiatives — Ankit Jha" },
       {
         property: "og:description",
-        content: "Hands-on workshops on drones, microcontrollers, computer vision and robotic arms.",
+        content:
+          "Hands-on workshops on drones, microcontrollers, computer vision and robotic arms.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

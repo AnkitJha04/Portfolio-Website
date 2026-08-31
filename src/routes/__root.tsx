@@ -8,6 +8,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/react";
 
 import appCss from "../styles.css?url";
 import { Dock } from "@/components/Dock";
@@ -141,6 +142,7 @@ function RootComponent() {
         <Toaster />
       </div>
       <ResumeDoc />
+      <Analytics />
     </QueryClientProvider>
   );
 }

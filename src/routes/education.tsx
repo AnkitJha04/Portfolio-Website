@@ -34,9 +34,7 @@ function Education() {
       <section className="glass rounded-2xl p-5 sm:p-9">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="font-display text-2xl font-semibold sm:text-3xl">
-              {education.degree}
-            </h2>
+            <h2 className="font-display text-2xl font-semibold sm:text-3xl">{education.degree}</h2>
             <p className="mt-2 text-sm text-muted-foreground">{education.institution}</p>
           </div>
           <p className="neon-text font-display text-3xl font-bold sm:text-4xl">{education.cgpa}</p>
