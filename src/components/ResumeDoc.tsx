@@ -1,11 +1,4 @@
-import {
-  awards,
-  education,
-  experience,
-  persona,
-  profile,
-  skillMatrix,
-} from "@/data/portfolio";
+import { awards, education, experience, persona, profile, skillMatrix } from "@/data/portfolio";
 
 /**
  * Print-only CV. Hidden on screen; rendered when the user prints / saves as PDF.
@@ -33,8 +26,8 @@ export function ResumeDoc() {
       <section>
         <h2>Education</h2>
         <p>
-          <strong>{education.degree}</strong> — {education.institution} (
-          {education.period}), {education.cgpa}
+          <strong>{education.degree}</strong> — {education.institution} ({education.period}),{" "}
+          {education.cgpa}
         </p>
         <p>
           <strong>Major:</strong> {education.major} · <strong>Minor:</strong> {education.minor}

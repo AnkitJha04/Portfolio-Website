@@ -18,7 +18,8 @@ export const Route = createFileRoute("/about")({
       { property: "og:title", content: "About — Ankit Jha" },
       {
         property: "og:description",
-        content: "From custom PCBs and kinematic control to localized LLMs — building autonomous tools and resilient systems.",
+        content:
+          "From custom PCBs and kinematic control to localized LLMs — building autonomous tools and resilient systems.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -54,9 +55,7 @@ function About() {
             className="h-44 w-full object-cover sm:h-56"
           />
           <div className="border-t border-border p-6 sm:p-8">
-            <p className="text-base leading-relaxed text-foreground/90 sm:text-lg">
-              {profile.bio}
-            </p>
+            <p className="text-base leading-relaxed text-foreground/90 sm:text-lg">{profile.bio}</p>
           </div>
         </div>
       </div>

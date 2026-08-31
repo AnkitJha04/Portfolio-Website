@@ -20,4 +20,7 @@ export default defineConfig({
     nitro(),
     viteReact(),
   ],
+  ssr: {
+    noExternal: ["@vercel/analytics"],
+  },
 });

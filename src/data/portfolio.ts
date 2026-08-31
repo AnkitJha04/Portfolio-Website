@@ -62,14 +62,7 @@ export const skillMatrix = [
   {
     category: "AI / ML",
     code: "AI",
-    items: [
-      "OpenCV",
-      "MediaPipe",
-      "Local LLMs (Ollama)",
-      "Deep Learning",
-      "NLP",
-      "TensorFlow",
-    ],
+    items: ["OpenCV", "MediaPipe", "Local LLMs (Ollama)", "Deep Learning", "NLP", "TensorFlow"],
   },
   {
     category: "Design / CAD",
@@ -98,7 +91,8 @@ export const education = {
       title: "B.E. Automation and Robotics",
       place: "VESIT, Mumbai",
       period: "Graduating May 2027",
-      detail: "Major in Automation & Robotics with a minor in AIML. Current CGPA 9.32 across six completed semesters.",
+      detail:
+        "Major in Automation & Robotics with a minor in AIML. Current CGPA 9.32 across six completed semesters.",
     },
     {
       title: "Higher Secondary (12th), CBSE",
@@ -153,8 +147,7 @@ export const experience: ExperienceEntry[] = [
     role: "Electronics MedTech Project Intern",
     period: "Dec 2025 – Jun 2026",
     oneLiner: "Hardware solutions for medical applications.",
-    detail:
-      "Engineered advanced hardware solutions for medical applications.",
+    detail: "Engineered advanced hardware solutions for medical applications.",
     stack: ["Embedded", "PCB Design", "Sensors", "MedTech"],
   },
   {
@@ -348,8 +341,7 @@ export const initiatives: Initiative[] = [
     id: "robotic-arms",
     title: "Robotic Arms",
     oneLiner: "Kinematics, assembly and control of robotic manipulators.",
-    detail:
-      "Instructed on kinematics, assembly, and control software for robotic manipulators.",
+    detail: "Instructed on kinematics, assembly, and control software for robotic manipulators.",
     tags: ["Kinematics", "Manipulators", "Teaching"],
     image: kinematicsImg,
   },
@@ -380,20 +372,8 @@ export const persona = {
     "3D Modelling",
     "Sensor Fusion & Real-Time Control",
   ],
-  tools: [
-    "KiCad",
-    "Blender",
-    "Inventor",
-    "Fusion360",
-    "Arduino IDE",
-    "OpenCV",
-    "MediaPipe",
-  ],
-  softStrengths: [
-    "Highly adaptive",
-    "Patient problem-solver",
-    "Technically eager to learn",
-  ],
+  tools: ["KiCad", "Blender", "Inventor", "Fusion360", "Arduino IDE", "OpenCV", "MediaPipe"],
+  softStrengths: ["Highly adaptive", "Patient problem-solver", "Technically eager to learn"],
   weaknesses: [
     "Extreme perfectionist.",
     "Can experience dips in momentum if the working environment lacks inspiration or technical rigor.",

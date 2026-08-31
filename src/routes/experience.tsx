@@ -15,7 +15,8 @@ export const Route = createFileRoute("/experience")({
       { property: "og:title", content: "Experience — Ankit Jha" },
       {
         property: "og:description",
-        content: "Drone infrastructure, medical electronics, robotic arm control, freelance AI, PCB design and 3D CAD.",
+        content:
+          "Drone infrastructure, medical electronics, robotic arm control, freelance AI, PCB design and 3D CAD.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
